@@ -1,0 +1,19 @@
+{
+  "author_name": "Daniel Taborda Afonso",
+  "handle": "guitarsmile",
+  "site_url": "https://danielafonso.dev",
+  "custom_domain": "danielafonso.dev",
+  "github_url": "https://github.com/guitarsmile",
+  "linkedin_url": "https://www.linkedin.com/in/daniel-taborda-afonso-19b306244/",
+  "location": "Brasil · Remoto Global",
+  "pt": {
+    "role": "Senior Data & Analytics Engineer · Arquitetura de Dados & IA Aplicada",
+    "tagline": "Projeto plataformas analíticas, arquiteturas Lakehouse e sistemas de IA Generativa com disciplina de Engenharia de Software, modernização em nuvem e testes automatizados.",
+    "meta_description": "Portfólio técnico, arquiteturas e artigos de Engenharia de Dados, Analytics Engineering, modernização de plataformas e IA Generativa Aplicada."
+  },
+  "en": {
+    "role": "Senior Data & Analytics Engineer · Data Architecture & Applied AI",
+    "tagline": "Designing analytical platforms, Lakehouse architectures, and Applied GenAI systems with Software Engineering rigor, cloud modernization, and automated testing.",
+    "meta_description": "Technical portfolio, architectures, and engineering notes on Data Engineering, Analytics Engineering, cloud modernization, and Applied Generative AI."
+  }
+}
