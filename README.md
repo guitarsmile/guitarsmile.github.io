@@ -1,4 +1,4 @@
-# Technical Portfolio (`guitarsmile.github.io`)
+# Technical Portfolio (`danielafonso.dev`)
 
 Bilingual (PT-BR / EN) static technical portfolio and engineering blog built with pure Python 3 stdlib (zero external JS/npm dependencies) and deployed automatically to **GitHub Pages** via GitHub Actions.
 
