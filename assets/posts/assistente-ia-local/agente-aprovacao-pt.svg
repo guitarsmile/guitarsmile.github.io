@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 412" width="920" height="412" role="img" aria-label="Agent mode security allowlist and human approval workflow">
+  <defs>
+    <radialGradient id="g-cyan" cx="12%" cy="8%" r="55%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g-green" cx="88%" cy="12%" r="50%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="arr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#34d399"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+  <rect width="920" height="412" rx="14" fill="#0b1220"/>
+  <rect width="920" height="412" rx="14" fill="url(#g-cyan)"/>
+  <rect width="920" height="412" rx="14" fill="url(#g-green)"/>
+
+  <text x="28" y="38" fill="#e6edf7" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="19" font-weight="700" letter-spacing="-0.3">Modo Agente: Allowlist Fechada e Barreira de Aprovação Humana</text>
+  <text x="28" y="59" fill="#95a4bd" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.2">Fronteira de ferramentas, cartões de aprovação e CSRF cobertos por pytest + testes de mutação</text>
+
+  <!-- Entry node -->
+  <rect x="26" y="138" width="152" height="122" rx="12" fill="#131c2e" stroke="rgba(56,189,248,0.45)" stroke-width="1.4"/>
+  <text x="40" y="162" fill="#38bdf8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2" font-weight="700" letter-spacing="0.7">ENTRADA</text>
+  <text x="40" y="185" fill="#e6edf7" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="14.5" font-weight="700">Pedido + LLM</text>
+  <line x1="40" y1="196" x2="164" y2="196" stroke="#22304a"/>
+  <text x="40" y="218" fill="#cbd5e1" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.6">Tool calling nativo</text>
+  <text x="40" y="239" fill="#95a4bd" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.3">Só allowlist fechada</text>
+
+  <!-- Branch connectors -->
+  <path d="M 178 180 C 198 180, 194 132, 214 132" fill="none" stroke="#34d399" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <path d="M 178 216 C 198 216, 194 261, 214 261" fill="none" stroke="#fbbf24" stroke-width="1.8" marker-end="url(#arr-amber)"/>
+
+  <!-- Upper track: Read-only -->
+  <rect x="220" y="78" width="222" height="108" rx="12" fill="rgba(52,211,153,0.07)" stroke="rgba(52,211,153,0.45)" stroke-width="1.4"/>
+  <text x="234" y="99" fill="#34d399" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.8" font-weight="700" letter-spacing="0.6">VIA SOMENTE LEITURA</text>
+  <text x="234" y="119" fill="#e6edf7" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13.5" font-weight="700">Ferramentas de Leitura</text>
+  <text x="234" y="140" fill="#cbd5e1" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5">• Catálogo de checagens</text>
+  <text x="234" y="157" fill="#cbd5e1" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5">• SSH (chave conferida)</text>
+  <text x="234" y="174" fill="#95a4bd" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.2">• Allowlist exata de argv</text>
+
+  <line x1="442" y1="132" x2="486" y2="132" stroke="#34d399" stroke-width="1.8" marker-end="url(#arr-green)"/>
+
+  <rect x="492" y="88" width="184" height="88" rx="12" fill="#131c2e" stroke="rgba(52,211,153,0.35)" stroke-width="1.3"/>
+  <text x="506" y="115" fill="#e6edf7" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13.2" font-weight="700">Execução Direta</text>
+  <text x="506" y="138" fill="#cbd5e1" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5">Zero mutação no host</text>
+  <text x="506" y="157" fill="#34d399" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.2" font-weight="600">Diagnóstico determinístico</text>
+
+  <line x1="676" y1="132" x2="704" y2="132" stroke="#34d399" stroke-width="1.8" marker-end="url(#arr-green)"/>
+
+  <rect x="710" y="88" width="184" height="88" rx="12" fill="#131c2e" stroke="#22304a" stroke-width="1.3"/>
+  <text x="724" y="115" fill="#e6edf7" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13.2" font-weight="700">Resposta Evidenciada</text>
+  <text x="724" y="138" fill="#cbd5e1" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5">Separa observado ao vivo</text>
+  <text x="724" y="157" fill="#95a4bd" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.2">do que está documentado</text>
+
+  <!-- Lower track: Mutable -->
+  <rect x="220" y="206" width="222" height="110" rx="12" fill="rgba(251,191,36,0.09)" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="234" y="227" fill="#fbbf24" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" letter-spacing="0.4">VIA MUTÁVEL · COM APROVAÇÃO</text>
+  <text x="234" y="247" fill="#fde68a" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13.2" font-weight="700">Cartão de Aprovação Único</text>
+  <text x="234" y="268" fill="#e6edf7" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5">• Exibe na tela o que muda</text>
+  <text x="234" y="285" fill="#cbd5e1" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.3">• CSRF HttpOnly + SameSite</text>
+  <text x="234" y="302" fill="#fbbf24" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.2" font-weight="600">• Nada roda sem o clique</text>
+
+  <line x1="442" y1="261" x2="486" y2="261" stroke="#fbbf24" stroke-width="1.8" marker-end="url(#arr-amber)"/>
+  <text x="466" y="250" text-anchor="middle" fill="#fde68a" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700">Clique</text>
+
+  <rect x="492" y="216" width="184" height="90" rx="12" fill="#131c2e" stroke="rgba(56,189,248,0.45)" stroke-width="1.3"/>
+  <text x="506" y="243" fill="#e6edf7" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13.2" font-weight="700">Execução Ponta a Ponta</text>
+  <text x="506" y="266" fill="#cbd5e1" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2">Checa RAM → liga VM →</text>
+  <text x="506" y="285" fill="#38bdf8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2">UUID → Compose → túnel SSH</text>
+
+  <line x1="676" y1="261" x2="704" y2="261" stroke="#34d399" stroke-width="1.8" marker-end="url(#arr-green)"/>
+
+  <rect x="710" y="216" width="184" height="90" rx="12" fill="rgba(52,211,153,0.10)" stroke="rgba(52,211,153,0.48)" stroke-width="1.3"/>
+  <text x="724" y="243" fill="#34d399" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13.2" font-weight="700">✓ Só Pronto no Verde</text>
+  <text x="724" y="266" fill="#e6edf7" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5">Healthcheck verificado</text>
+  <text x="724" y="285" fill="#95a4bd" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.1">Falha aborta com erro</text>
+
+  <!-- Bottom Blocked Bar -->
+  <rect x="26" y="336" width="868" height="56" rx="12" fill="rgba(248,113,113,0.08)" stroke="#f87171" stroke-width="1.3" stroke-dasharray="6 4"/>
+  <text x="42" y="369" fill="#fca5a5" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" letter-spacing="0.4">✕ BLOQUEADO POR CONTRATO:</text>
+  <rect x="248" y="351" width="90" height="26" rx="7" fill="rgba(248,113,113,0.16)" stroke="rgba(248,113,113,0.4)" stroke-width="1"/>
+  <text x="293.0" y="368" text-anchor="middle" fill="#fecaca" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600">shell=True</text>
+  <rect x="348" y="351" width="64" height="26" rx="7" fill="rgba(248,113,113,0.16)" stroke="rgba(248,113,113,0.4)" stroke-width="1"/>
+  <text x="380.0" y="368" text-anchor="middle" fill="#fecaca" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600">sudo</text>
+  <rect x="422" y="351" width="111" height="26" rx="7" fill="rgba(248,113,113,0.16)" stroke="rgba(248,113,113,0.4)" stroke-width="1"/>
+  <text x="477.5" y="368" text-anchor="middle" fill="#fecaca" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600">.env / chaves</text>
+  <rect x="543" y="351" width="160" height="26" rx="7" fill="rgba(248,113,113,0.16)" stroke="rgba(248,113,113,0.4)" stroke-width="1"/>
+  <text x="623.0" y="368" text-anchor="middle" fill="#fecaca" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600">Gravar sem aprovação</text>
+  <rect x="713" y="351" width="160" height="26" rx="7" fill="rgba(248,113,113,0.16)" stroke="rgba(248,113,113,0.4)" stroke-width="1"/>
+  <text x="793.0" y="368" text-anchor="middle" fill="#fecaca" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600">Exportar chat no Git</text>
+</svg>

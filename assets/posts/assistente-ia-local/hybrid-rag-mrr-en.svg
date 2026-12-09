@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 496" width="920" height="496" role="img" aria-label="Hybrid RAG pipeline and measured retrieval metrics">
+  <defs>
+    <radialGradient id="g-cyan" cx="12%" cy="8%" r="55%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g-green" cx="88%" cy="12%" r="50%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="arr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#34d399"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+  <rect width="920" height="496" rx="14" fill="#0b1220"/>
+  <rect width="920" height="496" rx="14" fill="url(#g-cyan)"/>
+  <rect width="920" height="496" rx="14" fill="url(#g-green)"/>
+
+  <text x="28" y="38" fill="#e6edf7" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="19" font-weight="700" letter-spacing="-0.3">Hybrid RAG: 4-Query Pipeline &amp; Measured Retrieval Gains</text>
+  <text x="28" y="59" fill="#95a4bd" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.2">Golden set of 66 questions (38 direct, 10 vague, 14 continuations, 3 self-reference, 1 control)</text>
+
+  <!-- Stage 1 -->
+  <rect x="26" y="78" width="174" height="146" rx="12" fill="#131c2e" stroke="#22304a" stroke-width="1.4"/>
+  <text x="40" y="102" fill="#38bdf8" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="700">1. Up to 4 Queries</text>
+  <line x1="40" y1="111" x2="186" y2="111" stroke="#22304a"/>
+  <text x="40" y="134" fill="#cbd5e1" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.8">• Original question</text>
+  <text x="40" y="157" fill="#cbd5e1" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.8">• + Last msg (context)</text>
+  <text x="40" y="180" fill="#cbd5e1" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.8">• LLM rewrite (temp=0)</text>
+  <text x="40" y="203" fill="#cbd5e1" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.8">• Fixed self-query</text>
+
+  <line x1="200" y1="151" x2="220" y2="151" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arr-cyan)"/>
+
+  <!-- Stage 2 -->
+  <rect x="226" y="78" width="188" height="146" rx="12" fill="#131c2e" stroke="rgba(56,189,248,0.42)" stroke-width="1.4"/>
+  <text x="240" y="102" fill="#38bdf8" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="700">2. Hybrid Search</text>
+  <rect x="238" y="113" width="164" height="46" rx="8" fill="rgba(56,189,248,0.10)" stroke="rgba(56,189,248,0.3)" stroke-width="1"/>
+  <text x="248" y="132" fill="#e6edf7" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.8" font-weight="700">BM25 (SQLite FTS5)</text>
+  <text x="248" y="149" fill="#95a4bd" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.5">Exact terms, flags, errors</text>
+  <rect x="238" y="167" width="164" height="46" rx="8" fill="rgba(52,211,153,0.10)" stroke="rgba(52,211,153,0.32)" stroke-width="1"/>
+  <text x="248" y="186" fill="#34d399" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.8" font-weight="700">embeddinggemma 768d</text>
+  <text x="248" y="203" fill="#95a4bd" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.5">Dense semantic vectors</text>
+
+  <line x1="414" y1="151" x2="434" y2="151" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arr-cyan)"/>
+
+  <!-- Stage 3 -->
+  <rect x="440" y="78" width="150" height="146" rx="12" fill="#131c2e" stroke="#22304a" stroke-width="1.4"/>
+  <text x="454" y="102" fill="#38bdf8" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="700">3. Fusion &amp; Cap</text>
+  <line x1="454" y1="111" x2="576" y2="111" stroke="#22304a"/>
+  <text x="454" y="135" fill="#e6edf7" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">RRF (k = 60)</text>
+  <text x="454" y="159" fill="#cbd5e1" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5">Max 6 chunks / file</text>
+  <text x="454" y="184" fill="#95a4bd" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11">Prevents single-doc</text>
+  <text x="454" y="200" fill="#95a4bd" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11">dominance</text>
+
+  <line x1="590" y1="151" x2="610" y2="151" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arr-cyan)"/>
+
+  <!-- Stage 4 -->
+  <rect x="616" y="78" width="154" height="146" rx="12" fill="#131c2e" stroke="rgba(251,191,36,0.42)" stroke-width="1.4"/>
+  <text x="630" y="102" fill="#fbbf24" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="700">4. Selective Rerank</text>
+  <line x1="630" y1="111" x2="756" y2="111" stroke="#22304a"/>
+  <text x="630" y="135" fill="#fde68a" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="600">Continuations only</text>
+  <text x="630" y="159" fill="#cbd5e1" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5">Docs ahead of code</text>
+  <text x="630" y="184" fill="#95a4bd" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11">Saves 3.9 s on</text>
+  <text x="630" y="200" fill="#95a4bd" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11">direct questions</text>
+
+  <line x1="770" y1="151" x2="790" y2="151" stroke="#34d399" stroke-width="1.8" marker-end="url(#arr-green)"/>
+
+  <!-- Stage 5 -->
+  <rect x="796" y="78" width="98" height="146" rx="12" fill="rgba(52,211,153,0.10)" stroke="rgba(52,211,153,0.48)" stroke-width="1.4"/>
+  <text x="845" y="102" text-anchor="middle" fill="#34d399" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.2" font-weight="700">5. Cited</text>
+  <line x1="810" y1="111" x2="880" y2="111" stroke="rgba(52,211,153,0.28)"/>
+  <text x="845" y="138" text-anchor="middle" fill="#e6edf7" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700">[1] [2]</text>
+  <text x="845" y="164" text-anchor="middle" fill="#cbd5e1" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5">Evidence</text>
+  <text x="845" y="182" text-anchor="middle" fill="#cbd5e1" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5">vs. live</text>
+  <text x="845" y="200" text-anchor="middle" fill="#34d399" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" font-weight="600">state</text>
+
+  <!-- Bottom Left Card: MRR@10 by Style -->
+  <rect x="26" y="246" width="474" height="226" rx="12" fill="#131c2e" stroke="#22304a" stroke-width="1.4"/>
+  <text x="44" y="272" fill="#e6edf7" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13.5" font-weight="700">MRR@10 by Question Style (Before vs. Current)</text>
+  <!-- Legend -->
+  <rect x="44" y="284" width="11" height="11" rx="2.5" fill="#475569"/>
+  <text x="61" y="293.5" fill="#95a4bd" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2">Before (61 cases: 0.439)</text>
+  <rect x="234" y="284" width="11" height="11" rx="2.5" fill="#38bdf8"/>
+  <text x="251" y="293.5" fill="#38bdf8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2">After hybrid + rewrite (62 cases: 0.778)</text>
+  <text x="44" y="336" fill="#e6edf7" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="600">Direct</text>
+  <rect x="148" y="318" width="265" height="12" rx="4" fill="#0b1220"/>
+  <rect x="148" y="318" width="158" height="12" rx="4" fill="#475569"/>
+  <text x="313" y="328" fill="#95a4bd" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">0.597</text>
+  <rect x="148" y="335" width="265" height="13" rx="4" fill="#0b1220"/>
+  <rect x="148" y="335" width="212" height="13" rx="4" fill="#38bdf8"/>
+  <text x="367" y="345.5" fill="#e6edf7" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">0.800</text>
+  <rect x="442" y="323" width="44" height="21" rx="6" fill="rgba(52,211,153,0.14)" stroke="rgba(52,211,153,0.35)" stroke-width="1"/>
+  <text x="464" y="337" text-anchor="middle" fill="#34d399" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">+34%</text>
+  <text x="44" y="387" fill="#e6edf7" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="600">Vague</text>
+  <rect x="148" y="369" width="265" height="12" rx="4" fill="#0b1220"/>
+  <rect x="148" y="369" width="23" height="12" rx="4" fill="#475569"/>
+  <text x="178" y="379" fill="#95a4bd" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">0.087</text>
+  <rect x="148" y="386" width="265" height="13" rx="4" fill="#0b1220"/>
+  <rect x="148" y="386" width="162" height="13" rx="4" fill="#38bdf8"/>
+  <text x="317" y="396.5" fill="#e6edf7" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">0.612</text>
+  <rect x="442" y="374" width="44" height="21" rx="6" fill="rgba(52,211,153,0.14)" stroke="rgba(52,211,153,0.35)" stroke-width="1"/>
+  <text x="464" y="388" text-anchor="middle" fill="#34d399" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">7.0×</text>
+  <text x="44" y="438" fill="#e6edf7" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="600">Continuations</text>
+  <rect x="148" y="420" width="265" height="12" rx="4" fill="#0b1220"/>
+  <rect x="148" y="420" width="65" height="12" rx="4" fill="#475569"/>
+  <text x="220" y="430" fill="#95a4bd" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">0.246</text>
+  <rect x="148" y="437" width="265" height="13" rx="4" fill="#0b1220"/>
+  <rect x="148" y="437" width="222" height="13" rx="4" fill="#38bdf8"/>
+  <text x="377" y="447.5" fill="#e6edf7" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">0.836</text>
+  <rect x="442" y="425" width="44" height="21" rx="6" fill="rgba(52,211,153,0.14)" stroke="rgba(52,211,153,0.35)" stroke-width="1"/>
+  <text x="464" y="439" text-anchor="middle" fill="#34d399" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">3.4×</text>
+
+  <!-- Bottom Right Card: Embedder Shootout -->
+  <rect x="518" y="246" width="376" height="226" rx="12" fill="#131c2e" stroke="#22304a" stroke-width="1.4"/>
+  <text x="536" y="272" fill="#e6edf7" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13.2" font-weight="700">Embedder Shootout (MRR@10, no rewrite)</text>
+  <text x="536" y="310" fill="#34d399" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">embeddinggemma</text>
+  <rect x="674" y="298" width="158" height="15" rx="4" fill="#0b1220"/>
+  <rect x="674" y="298" width="140" height="15" rx="4" fill="#34d399" fill-opacity="1"/>
+  <text x="822" y="309.5" fill="#34d399" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">0.620</text>
+  <text x="536" y="343" fill="#cbd5e1" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500">bge-m3</text>
+  <rect x="674" y="331" width="158" height="15" rx="4" fill="#0b1220"/>
+  <rect x="674" y="331" width="132" height="15" rx="4" fill="#38bdf8" fill-opacity="0.52"/>
+  <text x="814" y="342.5" fill="#cbd5e1" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500">0.584</text>
+  <text x="536" y="376" fill="#cbd5e1" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500">qwen3-embedding</text>
+  <rect x="674" y="364" width="158" height="15" rx="4" fill="#0b1220"/>
+  <rect x="674" y="364" width="128" height="15" rx="4" fill="#38bdf8" fill-opacity="0.52"/>
+  <text x="810" y="375.5" fill="#cbd5e1" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500">0.566</text>
+  <text x="536" y="409" fill="#cbd5e1" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500">nomic-embed-v2</text>
+  <rect x="674" y="397" width="158" height="15" rx="4" fill="#0b1220"/>
+  <rect x="674" y="397" width="121" height="15" rx="4" fill="#38bdf8" fill-opacity="0.52"/>
+  <text x="803" y="408.5" fill="#cbd5e1" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500">0.535</text>
+  <text x="536" y="442" fill="#cbd5e1" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500">nomic-embed-v1</text>
+  <rect x="674" y="430" width="158" height="15" rx="4" fill="#0b1220"/>
+  <rect x="674" y="430" width="120" height="15" rx="4" fill="#38bdf8" fill-opacity="0.52"/>
+  <text x="802" y="441.5" fill="#cbd5e1" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500">0.531</text>
+</svg>

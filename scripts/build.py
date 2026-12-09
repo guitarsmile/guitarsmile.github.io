@@ -31,6 +31,7 @@ class Post:
     summary: str
     body_html: str
     source_path: Path
+    og_image: str = ""
 
     @property
     def url_path(self) -> str:
@@ -48,12 +49,20 @@ def parse_frontmatter(raw: str) -> tuple[dict[str, str], str]:
     for line in parts[0].splitlines()[1:]:
         if ":" in line:
             k, v = line.split(":", 1)
-            meta[k.strip()] = v.strip()
+            val = v.strip()
+            if len(val) >= 2 and val[0] == val[-1] and val[0] in ('"', "'"):
+                val = val[1:-1]
+            meta[k.strip()] = val
     return meta, parts[1].strip()
 
 
 def render_inline(text: str) -> str:
     escaped = html.escape(text)
+
+    def _img(match: re.Match[str]) -> str:
+        alt = match.group(1)
+        src = match.group(2)
+        return f'<img src="{src}" alt="{alt}" loading="lazy">'
 
     def _link(match: re.Match[str]) -> str:
         label = match.group(1)
@@ -62,6 +71,7 @@ def render_inline(text: str) -> str:
             return f'<a href="{href}" target="_blank" rel="noopener noreferrer">{label}</a>'
         return f'<a href="{href}">{label}</a>'
 
+    escaped = re.sub(r"!\[([^\]]*)\]\(([^)]+)\)", _img, escaped)
     escaped = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", _link, escaped)
     escaped = re.sub(r"`([^`]+)`", r"<code>\1</code>", escaped)
     escaped = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", escaped)
@@ -139,6 +149,68 @@ def markdown_to_html(md_text: str) -> str:
             out.append("<blockquote>" + "<br>".join(render_inline(q) for q in quotes) + "</blockquote>")
             continue
 
+        if (
+            stripped.startswith("|")
+            and stripped.endswith("|")
+            and i + 1 < len(lines)
+            and re.match(r"^\|[\s:|-]+\|$", lines[i + 1].strip())
+        ):
+            flush_para()
+
+            def _split_row(row: str) -> list[str]:
+                return [cell.strip() for cell in row.strip().strip("|").split("|")]
+
+            headers = _split_row(stripped)
+            sep_cells = _split_row(lines[i + 1])
+            aligns: list[str] = []
+            for cell in sep_cells:
+                if cell.startswith(":") and cell.endswith(":"):
+                    aligns.append("center")
+                elif cell.endswith(":"):
+                    aligns.append("right")
+                else:
+                    aligns.append("left")
+            i += 2
+            body_rows: list[list[str]] = []
+            while i < len(lines):
+                s = lines[i].strip()
+                if s.startswith("|") and s.endswith("|"):
+                    body_rows.append(_split_row(s))
+                    i += 1
+                else:
+                    break
+
+            def _cell_style(idx: int) -> str:
+                al = aligns[idx] if idx < len(aligns) else "left"
+                return f' style="text-align:{al}"' if al != "left" else ""
+
+            th_html = "".join(f"<th{_cell_style(idx)}>{render_inline(c)}</th>" for idx, c in enumerate(headers))
+            tr_html = "".join(
+                "<tr>"
+                + "".join(f"<td{_cell_style(idx)}>{render_inline(c)}</td>" for idx, c in enumerate(row))
+                + "</tr>"
+                for row in body_rows
+            )
+            out.append(
+                '<div class="table-wrap"><table>'
+                f"<thead><tr>{th_html}</tr></thead>"
+                f"<tbody>{tr_html}</tbody>"
+                "</table></div>"
+            )
+            continue
+
+        m_img = re.match(r"^!\[([^\]]*)\]\(([^)]+)\)$", stripped)
+        if m_img:
+            flush_para()
+            alt = html.escape(m_img.group(1).strip())
+            src = html.escape(m_img.group(2).strip())
+            caption = f"<figcaption>{alt}</figcaption>" if alt else ""
+            out.append(
+                f'<figure class="article-fig"><img src="{src}" alt="{alt}" loading="lazy">{caption}</figure>'
+            )
+            i += 1
+            continue
+
         if re.match(r"^[-*]\s+", stripped) or re.match(r"^\d+\.\s+", stripped):
             flush_para()
             ordered = bool(re.match(r"^\d+\.\s+", stripped))
@@ -183,6 +255,7 @@ def load_posts(lang: str) -> list[Post]:
                 summary=meta.get("summary", ""),
                 body_html=markdown_to_html(body),
                 source_path=path,
+                og_image=meta.get("og_image", ""),
             )
         )
     posts.sort(key=lambda p: p.date, reverse=True)
@@ -377,6 +450,34 @@ article.prose blockquote {
   margin: 1.25rem 0; padding: 0.8rem 1.1rem; border-left: 3px solid var(--accent);
   background: var(--accent-soft); border-radius: 0 10px 10px 0;
 }
+.table-wrap {
+  margin: 1.35rem 0; overflow-x: auto; border: 1px solid var(--border);
+  border-radius: 12px; background: var(--bg-card); box-shadow: var(--shadow);
+}
+article.prose table {
+  width: 100%; border-collapse: collapse; font-size: 0.93rem;
+}
+article.prose th, article.prose td {
+  padding: 0.65rem 0.9rem; border-bottom: 1px solid var(--border); text-align: left;
+}
+article.prose thead th {
+  background: var(--bg-elev); color: var(--text); font-weight: 700;
+  font-size: 0.84rem; letter-spacing: 0.02em;
+}
+article.prose tbody tr:last-child td { border-bottom: none; }
+article.prose tbody td { color: color-mix(in srgb, var(--text) 90%, var(--muted)); }
+.article-fig {
+  margin: 1.6rem 0; padding: 0.9rem;
+  border: 1px solid var(--border); border-radius: 14px;
+  background: #0b1220; box-shadow: var(--shadow);
+}
+.article-fig img {
+  display: block; width: 100%; height: auto; border-radius: 8px;
+}
+.article-fig figcaption {
+  margin-top: 0.7rem; padding: 0 0.25rem;
+  font-size: 0.85rem; line-height: 1.45; color: #95a4bd; text-align: center;
+}
 .code-wrap { margin: 1.15rem 0; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: #070b14; }
 .code-head {
   display: flex; justify-content: space-between; align-items: center; padding: 0.35rem 0.8rem;
@@ -471,6 +572,8 @@ def render_shell(
     body: str,
     alt_lang_url: str,
     canonical_path: str,
+    og_type: str = "website",
+    og_image: str = "",
 ) -> str:
     home_url = "/en/" if lang == "en" else "/"
     alt_label = "PT-BR" if lang == "en" else "EN"
@@ -480,7 +583,16 @@ def render_shell(
         else ("Especialidades", "Projetos", "Trajetória", "Artigos")
     )
     rss_url = "/en/feed.xml" if lang == "en" else "/feed.xml"
-    canonical = cfg["site_url"].rstrip("/") + canonical_path
+    site_url = cfg["site_url"].rstrip("/")
+    canonical = site_url + canonical_path
+    og_img_tags = ""
+    if og_image:
+        img_url = og_image if og_image.startswith(("http://", "https://")) else site_url + "/" + og_image.lstrip("/")
+        og_img_tags = (
+            f'\n  <meta property="og:image" content="{html.escape(img_url)}">'
+            f'\n  <meta name="twitter:card" content="summary_large_image">'
+            f'\n  <meta name="twitter:image" content="{html.escape(img_url)}">'
+        )
 
     return f"""<!doctype html>
 <html lang="{'en' if lang == 'en' else 'pt-BR'}" data-theme="dark">
@@ -491,8 +603,8 @@ def render_shell(
   <meta name="description" content="{html.escape(description)}">
   <meta property="og:title" content="{html.escape(title)}">
   <meta property="og:description" content="{html.escape(description)}">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="{html.escape(canonical)}">
+  <meta property="og:type" content="{html.escape(og_type)}">
+  <meta property="og:url" content="{html.escape(canonical)}">{og_img_tags}
   <link rel="canonical" href="{html.escape(canonical)}">
   <link rel="alternate" type="application/rss+xml" title="RSS" href="{rss_url}">
   <style>{BASE_CSS}</style>
@@ -858,6 +970,8 @@ def render_post(cfg: dict, post: Post, alt_post_url: str) -> str:
         body=body,
         alt_lang_url=alt_post_url,
         canonical_path=post.url_path,
+        og_type="article",
+        og_image=post.og_image,
     )
 
 
@@ -907,6 +1021,9 @@ def main() -> None:
     custom_domain = cfg.get("custom_domain", "").strip()
     if custom_domain:
         (DIST / "CNAME").write_text(f"{custom_domain}\n", encoding="utf-8")
+    assets_src = ROOT / "assets"
+    if assets_src.is_dir():
+        shutil.copytree(assets_src, DIST / "assets")
 
     posts_pt = load_posts("pt")
     posts_en = load_posts("en")
