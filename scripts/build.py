@@ -58,11 +58,17 @@ def parse_frontmatter(raw: str) -> tuple[dict[str, str], str]:
 
 def render_inline(text: str) -> str:
     escaped = html.escape(text)
+    code_spans: list[str] = []
+
+    def _stash_code(match: re.Match[str]) -> str:
+        idx = len(code_spans)
+        code_spans.append(f"<code>{match.group(1)}</code>")
+        return f"\x00CODE{idx}\x00"
 
     def _img(match: re.Match[str]) -> str:
         alt = match.group(1)
         src = match.group(2)
-        return f'<img src="{src}" alt="{alt}" loading="lazy">'
+        return f'<img src="{src}" alt="{alt}" decoding="async">'
 
     def _link(match: re.Match[str]) -> str:
         label = match.group(1)
@@ -71,11 +77,13 @@ def render_inline(text: str) -> str:
             return f'<a href="{href}" target="_blank" rel="noopener noreferrer">{label}</a>'
         return f'<a href="{href}">{label}</a>'
 
+    escaped = re.sub(r"`([^`]+)`", _stash_code, escaped)
     escaped = re.sub(r"!\[([^\]]*)\]\(([^)]+)\)", _img, escaped)
     escaped = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", _link, escaped)
-    escaped = re.sub(r"`([^`]+)`", r"<code>\1</code>", escaped)
     escaped = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", escaped)
     escaped = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", escaped)
+    for idx, span in enumerate(code_spans):
+        escaped = escaped.replace(f"\x00CODE{idx}\x00", span)
     return escaped
 
 
@@ -206,7 +214,7 @@ def markdown_to_html(md_text: str) -> str:
             src = html.escape(m_img.group(2).strip())
             caption = f"<figcaption>{alt}</figcaption>" if alt else ""
             out.append(
-                f'<figure class="article-fig"><img src="{src}" alt="{alt}" loading="lazy">{caption}</figure>'
+                f'<figure class="article-fig"><img src="{src}" alt="{alt}" decoding="async">{caption}</figure>'
             )
             i += 1
             continue

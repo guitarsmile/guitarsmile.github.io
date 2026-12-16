@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 588" width="920" height="588" role="img" aria-label="Comparison of S3 PUT traffic, S3 requests, historical stock, and PostgreSQL WAL across 7 targets">
+  <defs>
+    <radialGradient id="g-cyan" cx="10%" cy="6%" r="55%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g-green" cx="90%" cy="92%" r="50%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="920" height="588" rx="14" fill="#0b1220"/>
+  <rect width="920" height="588" rx="14" fill="url(#g-cyan)"/>
+  <rect width="920" height="588" rx="14" fill="url(#g-green)"/>
+  <rect x="0.75" y="0.75" width="918.5" height="586.5" rx="13.5" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="26" y="36" fill="#e6edf7" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="18.5" font-weight="700" letter-spacing="-0.3">Where Mutability Cost Actually Lives (32M × 100 Commits, 0 ms)</text>
+  <text x="26" y="56" fill="#94a3b8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.8">Distinguishing S3 PUT payload by extension, S3 DML requests, historical S3 stock, and PostgreSQL global WAL</text>
+
+  <rect x="24" y="70" width="872" height="248" rx="12" fill="#131c2e" stroke="#22304a" stroke-width="1.3"/>
+  <text x="40" y="94" fill="#e6edf7" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700">A. S3 PUT Payload Traffic by Extension (log scale · MB / GB)</text>
+  <rect x="535" y="84" width="10" height="10" rx="2.5" fill="#38bdf8"/>
+  <text x="550" y="93" fill="#cbd5e1" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">.parquet</text>
+  <rect x="630" y="84" width="10" height="10" rx="2.5" fill="#fbbf24"/>
+  <text x="645" y="93" fill="#cbd5e1" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">.bin / .puffin (DVs)</text>
+  <rect x="775" y="84" width="10" height="10" rx="2.5" fill="#a78bfa"/>
+  <text x="790" y="93" fill="#cbd5e1" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">meta + .other</text>
+  <text x="150" y="114" fill="#38bdf8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.8" font-weight="700">C1 Uniform (0 ms)</text>
+  <line x1="236.2" y1="122" x2="236.2" y2="296" stroke="#1e293b" stroke-width="1"/>
+  <text x="236.2" y="309" text-anchor="middle" fill="#94a3b8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8">100M</text>
+  <line x1="279.1" y1="122" x2="279.1" y2="296" stroke="#1e293b" stroke-width="1"/>
+  <text x="279.1" y="309" text-anchor="middle" fill="#94a3b8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8">1G</text>
+  <line x1="322.0" y1="122" x2="322.0" y2="296" stroke="#1e293b" stroke-width="1"/>
+  <text x="322.0" y="309" text-anchor="middle" fill="#94a3b8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8">10G</text>
+  <line x1="365.1" y1="122" x2="365.1" y2="296" stroke="#1e293b" stroke-width="1"/>
+  <text x="365.1" y="309" text-anchor="middle" fill="#94a3b8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8">100G</text>
+  <text x="142" y="140" text-anchor="end" fill="#cbd5e1" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.8" font-weight="600">Delta CoW</text>
+  <rect x="150" y="130" width="228.0" height="13" rx="3" fill="#0f172a"/>
+  <rect x="150.0" y="130" width="224.4" height="13" rx="2" fill="#38bdf8"/>
+  <text x="380.4" y="140" fill="#e6edf7" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">164.80 GB</text>
+  <text x="142" y="164" text-anchor="end" fill="#cbd5e1" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.8" font-weight="600">Delta DV</text>
+  <rect x="150" y="154" width="228.0" height="13" rx="3" fill="#0f172a"/>
+  <rect x="150.0" y="154" width="48.9" height="13" rx="2" fill="#38bdf8"/>
+  <rect x="198.9" y="154" width="61.8" height="13" rx="2" fill="#fbbf24"/>
+  <rect x="260.7" y="154" width="12.8" height="13" rx="2" fill="#a78bfa"/>
+  <text x="279.5" y="164" fill="#e6edf7" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">741.4 MB</text>
+  <text x="142" y="188" text-anchor="end" fill="#cbd5e1" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.8" font-weight="600">Iceberg v2 MoR</text>
+  <rect x="150" y="178" width="228.0" height="13" rx="3" fill="#0f172a"/>
+  <rect x="150.0" y="178" width="118.9" height="13" rx="2" fill="#38bdf8"/>
+  <rect x="268.9" y="178" width="2.1" height="13" rx="2" fill="#a78bfa"/>
+  <text x="277.1" y="188" fill="#e6edf7" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">651.9 MB</text>
+  <text x="142" y="212" text-anchor="end" fill="#cbd5e1" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.8" font-weight="600">Iceberg v3 DV</text>
+  <rect x="150" y="202" width="228.0" height="13" rx="3" fill="#0f172a"/>
+  <rect x="150.0" y="202" width="53.8" height="13" rx="2" fill="#38bdf8"/>
+  <rect x="203.8" y="202" width="66.0" height="13" rx="2" fill="#fbbf24"/>
+  <rect x="269.8" y="202" width="2.1" height="13" rx="2" fill="#a78bfa"/>
+  <text x="277.9" y="212" fill="#e6edf7" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">681.3 MB</text>
+  <text x="142" y="236" text-anchor="end" fill="#cbd5e1" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.8" font-weight="600">Iceberg v3 S3A</text>
+  <rect x="150" y="226" width="228.0" height="13" rx="3" fill="#0f172a"/>
+  <rect x="150.0" y="226" width="53.8" height="13" rx="2" fill="#38bdf8"/>
+  <rect x="203.8" y="226" width="66.0" height="13" rx="2" fill="#fbbf24"/>
+  <rect x="269.8" y="226" width="2.1" height="13" rx="2" fill="#a78bfa"/>
+  <text x="277.9" y="236" fill="#e6edf7" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">681.4 MB</text>
+  <text x="142" y="260" text-anchor="end" fill="#cbd5e1" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.8" font-weight="600">DuckLake Puffin</text>
+  <rect x="150" y="250" width="228.0" height="13" rx="3" fill="#0f172a"/>
+  <rect x="150.0" y="250" width="1.8" height="13" rx="2" fill="#38bdf8"/>
+  <rect x="151.8" y="250" width="191.4" height="13" rx="2" fill="#fbbf24"/>
+  <text x="349.2" y="260" fill="#fbbf24" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">31.03 GB</text>
+  <text x="142" y="284" text-anchor="end" fill="#cbd5e1" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.8" font-weight="600">DuckLake Inline</text>
+  <rect x="150" y="274" width="228.0" height="13" rx="3" fill="#0f172a"/>
+  <text x="156.0" y="284" fill="#a78bfa" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">0.0 MB</text>
+  <text x="586" y="114" fill="#34d399" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.8" font-weight="700">C2 Lomax Recency (0 ms)</text>
+  <line x1="672.2" y1="122" x2="672.2" y2="296" stroke="#1e293b" stroke-width="1"/>
+  <text x="672.2" y="309" text-anchor="middle" fill="#94a3b8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8">100M</text>
+  <line x1="715.1" y1="122" x2="715.1" y2="296" stroke="#1e293b" stroke-width="1"/>
+  <text x="715.1" y="309" text-anchor="middle" fill="#94a3b8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8">1G</text>
+  <line x1="758.0" y1="122" x2="758.0" y2="296" stroke="#1e293b" stroke-width="1"/>
+  <text x="758.0" y="309" text-anchor="middle" fill="#94a3b8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8">10G</text>
+  <line x1="801.1" y1="122" x2="801.1" y2="296" stroke="#1e293b" stroke-width="1"/>
+  <text x="801.1" y="309" text-anchor="middle" fill="#94a3b8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8">100G</text>
+  <text x="578" y="140" text-anchor="end" fill="#cbd5e1" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.8" font-weight="600">Delta CoW</text>
+  <rect x="586" y="130" width="228.0" height="13" rx="3" fill="#0f172a"/>
+  <rect x="586.0" y="130" width="186.4" height="13" rx="2" fill="#38bdf8"/>
+  <text x="778.4" y="140" fill="#e6edf7" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">21.60 GB</text>
+  <text x="578" y="164" text-anchor="end" fill="#cbd5e1" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.8" font-weight="600">Delta DV</text>
+  <rect x="586" y="154" width="228.0" height="13" rx="3" fill="#0f172a"/>
+  <rect x="586.0" y="154" width="52.2" height="13" rx="2" fill="#38bdf8"/>
+  <rect x="638.2" y="154" width="56.0" height="13" rx="2" fill="#fbbf24"/>
+  <rect x="694.2" y="154" width="12.6" height="13" rx="2" fill="#a78bfa"/>
+  <text x="712.8" y="164" fill="#e6edf7" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">642.3 MB</text>
+  <text x="578" y="188" text-anchor="end" fill="#cbd5e1" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.8" font-weight="600">Iceberg v2 MoR</text>
+  <rect x="586" y="178" width="228.0" height="13" rx="3" fill="#0f172a"/>
+  <rect x="586.0" y="178" width="117.4" height="13" rx="2" fill="#38bdf8"/>
+  <rect x="703.4" y="178" width="2.2" height="13" rx="2" fill="#a78bfa"/>
+  <text x="711.6" y="188" fill="#e6edf7" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">602.4 MB</text>
+  <text x="578" y="212" text-anchor="end" fill="#cbd5e1" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.8" font-weight="600">Iceberg v3 DV</text>
+  <rect x="586" y="202" width="228.0" height="13" rx="3" fill="#0f172a"/>
+  <rect x="586.0" y="202" width="83.8" height="13" rx="2" fill="#38bdf8"/>
+  <rect x="669.8" y="202" width="23.5" height="13" rx="2" fill="#fbbf24"/>
+  <rect x="693.3" y="202" width="3.3" height="13" rx="2" fill="#a78bfa"/>
+  <text x="702.7" y="212" fill="#e6edf7" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">373.0 MB</text>
+  <text x="578" y="236" text-anchor="end" fill="#cbd5e1" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.8" font-weight="600">Iceberg v3 S3A</text>
+  <rect x="586" y="226" width="228.0" height="13" rx="3" fill="#0f172a"/>
+  <rect x="586.0" y="226" width="83.8" height="13" rx="2" fill="#38bdf8"/>
+  <rect x="669.8" y="226" width="23.5" height="13" rx="2" fill="#fbbf24"/>
+  <rect x="693.3" y="226" width="3.4" height="13" rx="2" fill="#a78bfa"/>
+  <text x="702.7" y="236" fill="#e6edf7" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">373.2 MB</text>
+  <text x="578" y="260" text-anchor="end" fill="#cbd5e1" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.8" font-weight="600">DuckLake Puffin</text>
+  <rect x="586" y="250" width="228.0" height="13" rx="3" fill="#0f172a"/>
+  <rect x="586.0" y="250" width="6.5" height="13" rx="2" fill="#38bdf8"/>
+  <rect x="592.5" y="250" width="160.0" height="13" rx="2" fill="#fbbf24"/>
+  <text x="758.5" y="260" fill="#fbbf24" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">7.44 GB</text>
+  <text x="578" y="284" text-anchor="end" fill="#cbd5e1" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.8" font-weight="600">DuckLake Inline</text>
+  <rect x="586" y="274" width="228.0" height="13" rx="3" fill="#0f172a"/>
+  <text x="592.0" y="284" fill="#a78bfa" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">0.0 MB</text>
+  <rect x="24" y="332" width="428" height="236" rx="12" fill="#131c2e" stroke="#22304a" stroke-width="1.3"/>
+  <text x="40" y="356" fill="#e6edf7" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.8" font-weight="700">B. S3 DML Requests</text>
+  <rect x="292" y="346" width="9" height="9" rx="2" fill="#38bdf8"/>
+  <text x="305" y="354" fill="#94a3b8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">C1</text>
+  <rect x="336" y="346" width="9" height="9" rx="2" fill="#34d399"/>
+  <text x="349" y="354" fill="#94a3b8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">C2</text>
+  <text x="378" y="354" fill="#94a3b8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8">(log)</text>
+  <text x="140" y="386" text-anchor="end" fill="#cbd5e1" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="600">Delta CoW</text>
+  <rect x="148" y="374" width="180.1" height="7.5" rx="2" fill="#38bdf8"/>
+  <rect x="148" y="383" width="169.5" height="7.5" rx="2" fill="#34d399"/>
+  <text x="334.1" y="386" fill="#cbd5e1" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.4" font-weight="700">179.2k / 87.9k</text>
+  <text x="140" y="413" text-anchor="end" fill="#cbd5e1" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="600">Delta DV</text>
+  <rect x="148" y="401" width="211.3" height="7.5" rx="2" fill="#f87171"/>
+  <rect x="148" y="410" width="209.0" height="7.5" rx="2" fill="#fbbf24"/>
+  <text x="365.3" y="413" fill="#f87171" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.4" font-weight="700">1.46M / 1.25M</text>
+  <text x="140" y="440" text-anchor="end" fill="#cbd5e1" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="600">Iceberg v2 MoR</text>
+  <rect x="148" y="428" width="172.9" height="7.5" rx="2" fill="#38bdf8"/>
+  <rect x="148" y="437" width="170.3" height="7.5" rx="2" fill="#34d399"/>
+  <text x="326.9" y="440" fill="#cbd5e1" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.4" font-weight="700">110.6k / 93.1k</text>
+  <text x="140" y="467" text-anchor="end" fill="#cbd5e1" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="600">Iceberg v3 DV</text>
+  <rect x="148" y="455" width="173.0" height="7.5" rx="2" fill="#38bdf8"/>
+  <rect x="148" y="464" width="170.4" height="7.5" rx="2" fill="#34d399"/>
+  <text x="327.0" y="467" fill="#cbd5e1" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.4" font-weight="700">111.4k / 93.5k</text>
+  <text x="140" y="494" text-anchor="end" fill="#cbd5e1" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="600">Iceberg v3 S3A</text>
+  <rect x="148" y="482" width="178.9" height="7.5" rx="2" fill="#38bdf8"/>
+  <rect x="148" y="491" width="175.3" height="7.5" rx="2" fill="#34d399"/>
+  <text x="332.9" y="494" fill="#cbd5e1" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.4" font-weight="700">165.7k / 130.3k</text>
+  <text x="140" y="521" text-anchor="end" fill="#cbd5e1" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="600">DuckLake Puffin</text>
+  <rect x="148" y="509" width="173.6" height="7.5" rx="2" fill="#38bdf8"/>
+  <rect x="148" y="518" width="165.2" height="7.5" rx="2" fill="#34d399"/>
+  <text x="327.6" y="521" fill="#cbd5e1" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.4" font-weight="700">115.9k / 66.0k</text>
+  <text x="140" y="548" text-anchor="end" fill="#cbd5e1" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="600">DuckLake Inline</text>
+  <rect x="148" y="536" width="116.0" height="7.5" rx="2" fill="#38bdf8"/>
+  <rect x="148" y="545" width="98.7" height="7.5" rx="2" fill="#34d399"/>
+  <text x="270.0" y="548" fill="#cbd5e1" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.4" font-weight="700">2,420 / 758</text>
+  <rect x="468" y="332" width="428" height="236" rx="12" fill="#131c2e" stroke="#22304a" stroke-width="1.3"/>
+  <text x="484" y="356" fill="#e6edf7" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.8" font-weight="700">C. What S3 PUTs Hide (Stock &amp; PostgreSQL)</text>
+  <rect x="482" y="368" width="400" height="72" rx="8" fill="rgba(167,139,250,0.09)" stroke="rgba(167,139,250,0.38)" stroke-width="1"/>
+  <text x="494" y="384" fill="#a78bfa" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700">DUCKLAKE INLINE — &#x27;0 S3 PUT&#x27; MOVES TO POSTGRES</text>
+  <text x="494" y="401" fill="#e6edf7" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.8" font-weight="700">PG WAL: 5.12 GB (C1) · 6.94 GB (C2) + 1.66 GB flush</text>
+  <text x="494" y="416" fill="#cbd5e1" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.2">5.12M versions (1.27 GB): 970k live + 4.15M snapshot history in C2</text>
+  <text x="494" y="431" fill="#94a3b8" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10">Retains 1.26 GB post-flush (0 rows) · compact 80.5s / 49.4s</text>
+  <rect x="482" y="448" width="400" height="54" rx="8" fill="rgba(251,191,36,0.09)" stroke="rgba(251,191,36,0.36)" stroke-width="1"/>
+  <text x="494" y="464" fill="#fbbf24" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700">DUCKLAKE PUFFIN (EXP. DVs, INLINING=0)</text>
+  <text x="494" y="480" fill="#e6edf7" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.8" font-weight="700">C1 PUT .puffin: 30.74 GB (83.4× Iceberg v3; ~2× DELETE+UPDATE)</text>
+  <text x="494" y="495" fill="#cbd5e1" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.1">C1 stored: 15.38 GB (16,300 multi-snapshot .puffin up to 6.6 MB)</text>
+  <rect x="482" y="510" width="400" height="48" rx="8" fill="rgba(56,189,248,0.09)" stroke="rgba(56,189,248,0.34)" stroke-width="1"/>
+  <text x="494" y="525" fill="#38bdf8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.4" font-weight="700">DV CONTAINER PACKING &amp; S3A CONNECTOR CONTROL</text>
+  <text x="494" y="540" fill="#cbd5e1" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10">C2 active DVs: Iceberg v3 109 in 1 Puffin (1.23 MB) · Delta 703 in 4 .bin (7.45 MB)</text>
+  <text x="494" y="553" fill="#94a3b8" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9.6">S3FileIO → S3A adds +48.7% reqs (C1) / +39.4% reqs (C2), same bytes</text>
+</svg>

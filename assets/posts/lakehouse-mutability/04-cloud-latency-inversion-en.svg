@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 594" width="920" height="594" role="img" aria-label="Paired comparison of 0 ms vs 25 ms S3 latency across 7 targets, scale progression, and DuckDB Q3 vs Q1/Q2 I/O">
+  <defs>
+    <radialGradient id="g-cyan" cx="10%" cy="6%" r="55%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g-green" cx="90%" cy="92%" r="50%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="920" height="594" rx="14" fill="#0b1220"/>
+  <rect width="920" height="594" rx="14" fill="url(#g-cyan)"/>
+  <rect width="920" height="594" rx="14" fill="url(#g-green)"/>
+  <rect x="0.75" y="0.75" width="918.5" height="592.5" rx="13.5" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="26" y="36" fill="#e6edf7" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="18.5" font-weight="700" letter-spacing="-0.3">25 ms of S3 Latency Flips the Ranking: Paired C2 (0 ms) vs. C3 (25 ms)</text>
+  <text x="26" y="56" fill="#94a3b8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.8">Same 32M × 100 commits lomax_recency (n=1, PG netem=off) · zero unexpected HTTP errors in published windows</text>
+
+  <rect x="24" y="70" width="872" height="270" rx="12" fill="#131c2e" stroke="#22304a" stroke-width="1.3"/>
+  <text x="40" y="93" fill="#e6edf7" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.8" font-weight="700">A. 100-Commit DML (+ VACUUM) Wall Time — C2 (0 ms) vs. C3 (25 ms) (log scale)</text>
+  <rect x="646" y="83" width="10" height="10" rx="2.5" fill="#64748b"/>
+  <text x="661" y="92" fill="#94a3b8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.6">C2 (0 ms S3 RTT)</text>
+  <rect x="768" y="83" width="10" height="10" rx="2.5" fill="#38bdf8"/>
+  <text x="783" y="92" fill="#38bdf8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.6">C3 (25 ms S3 RTT)</text>
+  <line x1="210.7" y1="104" x2="210.7" y2="294" stroke="#1e293b" stroke-width="1"/>
+  <text x="210.7" y="306" text-anchor="middle" fill="#94a3b8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8">300s</text>
+  <line x1="287.1" y1="104" x2="287.1" y2="294" stroke="#1e293b" stroke-width="1"/>
+  <text x="287.1" y="306" text-anchor="middle" fill="#94a3b8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8">600s</text>
+  <line x1="343.4" y1="104" x2="343.4" y2="294" stroke="#1e293b" stroke-width="1"/>
+  <text x="343.4" y="306" text-anchor="middle" fill="#94a3b8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8">1,000s</text>
+  <line x1="419.7" y1="104" x2="419.7" y2="294" stroke="#1e293b" stroke-width="1"/>
+  <text x="419.7" y="306" text-anchor="middle" fill="#94a3b8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8">2,000s</text>
+  <line x1="520.7" y1="104" x2="520.7" y2="294" stroke="#1e293b" stroke-width="1"/>
+  <text x="520.7" y="306" text-anchor="middle" fill="#94a3b8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8">5,000s</text>
+  <line x1="597.1" y1="104" x2="597.1" y2="294" stroke="#1e293b" stroke-width="1"/>
+  <text x="597.1" y="306" text-anchor="middle" fill="#94a3b8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8">10,000s</text>
+  <text x="156" y="122" text-anchor="end" fill="#cbd5e1" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.8" font-weight="600">Delta CoW (+VAC)</text>
+  <rect x="166" y="110" width="199.8" height="8" rx="2" fill="#64748b"/>
+  <rect x="166" y="119.5" width="238.5" height="8.5" rx="2" fill="#38bdf8"/>
+  <text x="412.5" y="123" fill="#e6edf7" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.8" font-weight="600">1,225 → 1,742 s</text>
+  <rect x="812" y="111" width="68" height="18" rx="5" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="1"/>
+  <text x="846" y="123.5" text-anchor="middle" fill="#38bdf8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">1.42×</text>
+  <text x="156" y="148" text-anchor="end" fill="#e6edf7" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.8" font-weight="700">Delta DV</text>
+  <rect x="166" y="136" width="169.9" height="8" rx="2" fill="#64748b"/>
+  <rect x="166" y="145.5" width="432.8" height="8.5" rx="2" fill="#f87171"/>
+  <text x="606.8" y="149" fill="#e6edf7" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.8" font-weight="600">934 → 10,160 s</text>
+  <rect x="812" y="137" width="68" height="18" rx="5" fill="rgba(248,113,113,0.18)" stroke="#f87171" stroke-opacity="0.5" stroke-width="1"/>
+  <text x="846" y="149.5" text-anchor="middle" fill="#f87171" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">10.87×</text>
+  <text x="156" y="174" text-anchor="end" fill="#cbd5e1" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.8" font-weight="600">Iceberg v2 MoR</text>
+  <rect x="166" y="162" width="140.6" height="8" rx="2" fill="#64748b"/>
+  <rect x="166" y="171.5" width="216.0" height="8.5" rx="2" fill="#38bdf8"/>
+  <text x="390.0" y="175" fill="#e6edf7" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.8" font-weight="600">716 → 1,420 s</text>
+  <rect x="812" y="163" width="68" height="18" rx="5" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="1"/>
+  <text x="846" y="175.5" text-anchor="middle" fill="#38bdf8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">1.98×</text>
+  <text x="156" y="200" text-anchor="end" fill="#cbd5e1" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.8" font-weight="600">Iceberg v3 S3FileIO</text>
+  <rect x="166" y="188" width="129.3" height="8" rx="2" fill="#64748b"/>
+  <rect x="166" y="197.5" width="188.9" height="8.5" rx="2" fill="#38bdf8"/>
+  <text x="362.9" y="201" fill="#e6edf7" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.8" font-weight="600">647 → 1,111 s</text>
+  <rect x="812" y="189" width="68" height="18" rx="5" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="1"/>
+  <text x="846" y="201.5" text-anchor="middle" fill="#38bdf8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">1.72×</text>
+  <text x="156" y="226" text-anchor="end" fill="#cbd5e1" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.8" font-weight="600">Iceberg v3 S3A</text>
+  <rect x="166" y="214" width="133.0" height="8" rx="2" fill="#64748b"/>
+  <rect x="166" y="223.5" width="218.9" height="8.5" rx="2" fill="#fbbf24"/>
+  <text x="392.9" y="227" fill="#e6edf7" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.8" font-weight="600">668 → 1,458 s</text>
+  <rect x="812" y="215" width="68" height="18" rx="5" fill="rgba(56,189,248,0.12)" stroke="#fbbf24" stroke-opacity="0.5" stroke-width="1"/>
+  <text x="846" y="227.5" text-anchor="middle" fill="#fbbf24" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">2.18×</text>
+  <text x="156" y="252" text-anchor="end" fill="#cbd5e1" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.8" font-weight="600">DuckLake Puffin</text>
+  <rect x="166" y="240" width="219.3" height="8" rx="2" fill="#64748b"/>
+  <rect x="166" y="249.5" width="271.5" height="8.5" rx="2" fill="#38bdf8"/>
+  <text x="445.5" y="253" fill="#e6edf7" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.8" font-weight="600">1,463 → 2,349 s</text>
+  <rect x="812" y="241" width="68" height="18" rx="5" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="1"/>
+  <text x="846" y="253.5" text-anchor="middle" fill="#38bdf8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">1.61×</text>
+  <text x="156" y="278" text-anchor="end" fill="#cbd5e1" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.8" font-weight="600">DuckLake Inline</text>
+  <rect x="166" y="266" width="69.4" height="8" rx="2" fill="#64748b"/>
+  <rect x="166" y="275.5" width="70.2" height="8.5" rx="2" fill="#34d399"/>
+  <text x="244.2" y="279" fill="#e6edf7" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.8" font-weight="600">375 → 378 s</text>
+  <rect x="812" y="267" width="68" height="18" rx="5" fill="rgba(52,211,153,0.16)" stroke="#34d399" stroke-opacity="0.5" stroke-width="1"/>
+  <text x="846" y="279.5" text-anchor="middle" fill="#34d399" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">1.01×</text>
+  <text x="40" y="322" fill="#fbbf24" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="600">S3FileIO → S3A within Iceberg v3: +31.25% time (+39.0% reqs) · v3 uses 21.8% less time than v2</text>
+  <text x="40" y="334" fill="#94a3b8" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9.6">DuckLake Inline (+0.79% net, PG netem=off): +29.6 s S3 CDC load offset by -26.7 s PG tx variance (6.14 GB DML WAL + 1.67 GB flush WAL).</text>
+  <rect x="24" y="352" width="428" height="224" rx="12" fill="#131c2e" stroke="#22304a" stroke-width="1.3"/>
+  <text x="40" y="375" fill="#e6edf7" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.2" font-weight="700">B. Why Short Runs Mislead (25 ms: Delta CoW vs DV)</text>
+  <text x="40" y="391" fill="#94a3b8" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9.4">CoW split: pure DML + VACUUM · 2M vs 32M also changes layout &amp; batch size</text>
+  <rect x="40" y="401" width="9" height="9" rx="2" fill="#34d399"/>
+  <text x="53" y="409" fill="#cbd5e1" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2">CoW DML</text>
+  <rect x="115" y="401" width="9" height="9" rx="2" fill="#38bdf8"/>
+  <text x="128" y="409" fill="#cbd5e1" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2">+VACUUM</text>
+  <rect x="190" y="401" width="9" height="9" rx="2" fill="#f87171"/>
+  <text x="203" y="409" fill="#cbd5e1" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2">Delta DV</text>
+  <text x="112" y="435" text-anchor="end" fill="#e6edf7" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2" font-weight="700">2M @ 10</text>
+  <text x="112" y="448" text-anchor="end" fill="#94a3b8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8">12 DVs</text>
+  <rect x="122" y="425" width="171.3" height="11" rx="2" fill="#34d399"/>
+  <rect x="293.3" y="425" width="48.7" height="11" rx="2" fill="#38bdf8"/>
+  <text x="348.0" y="434" fill="#cbd5e1" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2">71+20s</text>
+  <rect x="122" y="439" width="192.7" height="11" rx="2" fill="#f87171"/>
+  <text x="320.7" y="448" fill="#f87171" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.4" font-weight="700">80s</text>
+  <text x="122" y="462" fill="#34d399" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8" font-weight="700">→ DV -12% vs +VAC</text>
+  <text x="112" y="483" text-anchor="end" fill="#e6edf7" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2" font-weight="700">32M @ 10</text>
+  <text x="112" y="496" text-anchor="end" fill="#94a3b8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8">72 DVs</text>
+  <rect x="122" y="473" width="154.8" height="11" rx="2" fill="#34d399"/>
+  <rect x="276.8" y="473" width="22.0" height="11" rx="2" fill="#38bdf8"/>
+  <text x="304.8" y="482" fill="#cbd5e1" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2">166+24s</text>
+  <rect x="122" y="487" width="220.0" height="11" rx="2" fill="#f87171"/>
+  <text x="348.0" y="496" fill="#f87171" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.4" font-weight="700">236s</text>
+  <text x="122" y="510" fill="#f87171" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8" font-weight="700">→ DV 1.24× slower</text>
+  <text x="112" y="531" text-anchor="end" fill="#e6edf7" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2" font-weight="700">32M @ 100</text>
+  <text x="112" y="544" text-anchor="end" fill="#94a3b8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8">703 DVs</text>
+  <rect x="122" y="521" width="33.2" height="11" rx="2" fill="#34d399"/>
+  <rect x="155.2" y="521" width="4.5" height="11" rx="2" fill="#38bdf8"/>
+  <text x="165.7" y="530" fill="#cbd5e1" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2">1,535+207s</text>
+  <rect x="122" y="535" width="220.0" height="11" rx="2" fill="#f87171"/>
+  <text x="348.0" y="544" fill="#f87171" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.4" font-weight="700">10,160s</text>
+  <text x="122" y="558" fill="#f87171" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8" font-weight="700">→ DV 5.83× slower</text>
+  <rect x="468" y="352" width="428" height="224" rx="12" fill="#131c2e" stroke="rgba(56,189,248,0.36)" stroke-width="1.3"/>
+  <text x="484" y="375" fill="#e6edf7" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.2" font-weight="700">C. Delta DV cp=100 (25 ms): Why Pinned Q3 Escapes ~90 s</text>
+  <text x="484" y="391" fill="#94a3b8" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="9.4">Cold vs. warm ATTACH PIN_SNAPSHOT (0 GETs .bin on Q3 vs 703/700 on Q1/Q2)</text>
+  <text x="632" y="415" text-anchor="middle" fill="#94a3b8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">Q1 (point)</text>
+  <text x="720" y="415" text-anchor="middle" fill="#94a3b8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">Q2 (range)</text>
+  <text x="816" y="415" text-anchor="middle" fill="#34d399" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">Q3 (scan)</text>
+  <line x1="484" y1="422" x2="880" y2="422" stroke="#22304a"/>
+  <text x="484" y="444" fill="#cbd5e1" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.4" font-weight="600">Cold (fresh proc)</text>
+  <rect x="594" y="430" width="76" height="20" rx="5" fill="rgba(248,113,113,0.14)" stroke="#f87171" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="632" y="444" text-anchor="middle" fill="#f87171" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">90.35 s</text>
+  <rect x="682" y="430" width="76" height="20" rx="5" fill="rgba(248,113,113,0.14)" stroke="#f87171" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="720" y="444" text-anchor="middle" fill="#f87171" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">89.71 s</text>
+  <rect x="778" y="430" width="76" height="20" rx="5" fill="rgba(248,113,113,0.14)" stroke="#f87171" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="816" y="444" text-anchor="middle" fill="#f87171" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">88.52 s</text>
+  <text x="484" y="472" fill="#cbd5e1" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.4" font-weight="600">Warm pin (nocache)</text>
+  <rect x="594" y="458" width="76" height="20" rx="5" fill="rgba(248,113,113,0.14)" stroke="#f87171" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="632" y="472" text-anchor="middle" fill="#f87171" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">90.05 s</text>
+  <rect x="682" y="458" width="76" height="20" rx="5" fill="rgba(248,113,113,0.14)" stroke="#f87171" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="720" y="472" text-anchor="middle" fill="#f87171" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">89.77 s</text>
+  <rect x="778" y="458" width="76" height="20" rx="5" fill="rgba(52,211,153,0.16)" stroke="#34d399" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="816" y="472" text-anchor="middle" fill="#34d399" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">2.55 s</text>
+  <text x="484" y="500" fill="#cbd5e1" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.4" font-weight="600">Warm pin (cached)</text>
+  <rect x="594" y="486" width="76" height="20" rx="5" fill="rgba(248,113,113,0.14)" stroke="#f87171" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="632" y="500" text-anchor="middle" fill="#f87171" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">86.61 s</text>
+  <rect x="682" y="486" width="76" height="20" rx="5" fill="rgba(248,113,113,0.14)" stroke="#f87171" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="720" y="500" text-anchor="middle" fill="#f87171" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">86.26 s</text>
+  <rect x="778" y="486" width="76" height="20" rx="5" fill="rgba(52,211,153,0.16)" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="816" y="500" text-anchor="middle" fill="#38bdf8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">722 ms</text>
+  <rect x="484" y="514" width="396" height="50" rx="8" fill="#0f172a" stroke="#22304a" stroke-width="1"/>
+  <text x="496" y="534" fill="#34d399" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700">• Q3 warm pin: 0 GETs .bin → 2.55 s (nocache) / 0.72 s (cached)</text>
+  <text x="496" y="552" fill="#f87171" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">• Q1/Q2 repeat 703 &amp; 700 GETs .bin (~1.38 GB/rep; 4,353 reqs on Q2)</text>
+</svg>
