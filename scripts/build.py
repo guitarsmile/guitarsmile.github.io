@@ -884,7 +884,7 @@ def render_home(cfg: dict, lang: str, posts: list[Post]) -> str:
     cta_proj = "Explore Architectures" if is_en else "Explorar Arquiteturas"
     cta_write = "Read Engineering Notes" if is_en else "Ler Artigos Técnicos"
     sec_exp = ("Core Capabilities", "Combining Software Engineering rigor with modern Data Platforms and Applied AI.") if is_en else ("Especialidades Técnicas", "Unindo disciplina de Engenharia de Software, Plataformas de Dados modernas e IA Aplicada.")
-    sec_proj = ("Selected Architectures & Labs", "Personal engineering systems and research — built declaratively, tested in code, zero proprietary client data.") if is_en else ("Arquiteturas & Projetos Públicos", "Sistemas pessoais e pesquisa acadêmica — construídos de forma declarativa, testados em código e sem nenhum dado confidencial corporativo.")
+    sec_proj = ("Selected Architectures & Labs", "Personal engineering systems and research — built declaratively and tested in code.") if is_en else ("Arquiteturas & Projetos Públicos", "Sistemas pessoais e pesquisa acadêmica — construídos de forma declarativa e testados em código.")
     sec_tl = ("Experience & Education", "Progression from Infrastructure and QA Automation through Microservices into Data Architecture and Applied GenAI.") if is_en else ("Trajetória & Formação", "Evolução de Infraestrutura e QA/CI-CD passando por Microsserviços até Arquitetura de Dados e IA Generativa Aplicada.")
     sec_write = ("Engineering Notes", "Concise technical write-ups on Data Architecture, Cloud Modernization, IaC, and Applied AI.") if is_en else ("Artigos Técnicos", "Notas práticas sobre Arquitetura de Dados, Modernização em Nuvem, IaC e IA Generativa Aplicada.")
 
