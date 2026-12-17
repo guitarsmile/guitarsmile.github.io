@@ -1,11 +1,13 @@
 ---
-title: Construí um assistente de IA 100% offline no meu próprio PC — e o meço como software
+title: Como avaliei meu assistente de IA local com 66 perguntas
+translation_key: offline-assistant
 date: 2026-12-09
 slug: assistente-ia-local-offline-rag-medicao
 reading_time: 8 min
 tags: IA Local, RAG, Ollama, Retrieval, Agentes, Segurança
 og_image: /assets/posts/assistente-ia-local/og-pt.png
-summary: Como funciona um assistente pessoal 100% offline (RAG híbrido medido em conjunto-ouro, agente com cartões de aprovação, testes de mutação e voz na CPU) e o que a medição honesta revelou: ganhos, custos e o que foi desfeito.
+summary: Testei a busca de um assistente offline e medi quanto tempo custava recuperar referências mais relevantes.
+abstract: A busca híbrida melhorou os resultados, sobretudo nas continuações de conversa, mas aumentou o tempo até a primeira resposta. Uma tentativa de corrigir uma pergunta no prompt piorou o resultado geral. Desfiz a mudança e adotei uma regra específica.
 ---
 
 ## Por que offline, e por que medir
@@ -28,7 +30,7 @@ Sobre ele, um `Modelfile` dedicado cria o `daniel-assistant` com regras permanen
 
 ![Arquitetura 100% offline: núcleo Python stdlib, offloading híbrido GPU/RAM do qwen4:35b-a3b, voz em 0 MB de VRAM na CPU e fronteira de menor privilégio sem acesso externo.](/assets/posts/assistente-ia-local/arquitetura-hardware-pt.svg)
 
-## RAG híbrido: a parte que eu me recusei a escrever no achismo
+## Como medi a qualidade da busca híbrida
 
 A recuperação funde **BM25 (SQLite FTS5)** e **vetores (`embeddinggemma`, 768d)** com *Reciprocal Rank Fusion* (`k=60`). Cada pergunta passa por até quatro consultas: a original; uma com a última mensagem da conversa concatenada (leva o assunto sem depender do LLM); uma **reescrita** do próprio modelo (temperatura 0) que troca linguagem coloquial pelos nomes usados nos documentos; e uma consulta fixa para perguntas sobre o próprio assistente. Depois da fusão entra um limite de 6 trechos por arquivo e, somente em continuações, o LLM reordena os melhores trechos, com documentação antes de código.
 
@@ -71,7 +73,7 @@ A lição de segurança é a mesma nos dois casos: **a superfície de ferramenta
 - **Telemetria sem texto de conversa:** avaliações 👍/👎, medianas e p90 de latência e ferramentas com erro. A exportação de candidatos a avaliação é **recusada dentro de repositórios Git**, já que as conversas são pessoais.
 - **Agente de código offline (`OpenCode`):** um segundo perfil de terminal com `edit` e `bash` em modo "perguntar antes". Começou no Ollama (`qwen4-coder`, `64k` de contexto), onde corrigiu 3 bugs sutis (timezones, valor `0.0` *falsy* e *symlink traversal*) validados com `pytest` 4/4, e depois ganhou um lançador sob demanda sobre `Basalt` (até `256k` de contexto) para sessões longas.
 
-## Trade-offs que doeram (e um que eu desfiz)
+## Custos e decisões que revi
 
 Nem tudo funcionou, e é isso que documentei:
 

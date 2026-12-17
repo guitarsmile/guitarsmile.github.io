@@ -1,11 +1,13 @@
 ---
-title: A Física da Mutabilidade em Lakehouses: Por Que Localidade Espacial e 25 ms de Latência de Nuvem Invertem Delta Lake, Apache Iceberg v3 e DuckLake
+title: O custo de atualizar dados em Delta Lake, Iceberg e DuckLake
+translation_key: lakehouse-mutability
 date: 2026-12-16
 slug: mutabilidade-lakehouse-localidade-latencia-nuvem
 reading_time: 16 min
 tags: Lakehouse, Delta Lake, Apache Iceberg, DuckLake, DuckDB, Performance
 og_image: /assets/posts/lakehouse-mutability/og-pt.png
-summary: Mesmo churn de 0,2%, 7,06× menos reescrita — até 25 ms de latência no S3 inverterem Delta Lake CoW vs. Deletion Vectors por 5,83×, exporem um imposto de 31,25% no conector S3A e transferirem o "0 PUT no S3" do DuckLake para 6,14 GB de WAL no PostgreSQL. Auditado em 4,07M linhas HTTP brutas.
+summary: Medi como a distribuição das alterações e a latência do armazenamento afetam a escrita e a leitura em três formatos de Lakehouse.
+abstract: Ao atualizar 0,2% das linhas em Delta Lake, o Spark reescreveu 64 arquivos com alterações dispersas e apenas 9 com alterações concentradas. Em outro teste, adicionar 25 ms de latência ao S3 inverteu a ordem de desempenho entre duas estratégias de escrita do Delta Lake.
 ---
 
 ## Mesmo churn de 0,2%, 7,06× menos reescrita
@@ -207,7 +209,7 @@ Se você levar apenas três checagens operacionais deste benchmark inteiro, leve
 
 ---
 
-## Limites honestos (*Threats to Validity*) e Parte 2
+## Limitações e próximos experimentos
 
 Todo benchmark sério separa o que provou daquilo que permanece delimitado pelo desenho experimental:
 

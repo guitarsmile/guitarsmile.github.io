@@ -1,11 +1,13 @@
 ---
-title: The Physics of Lakehouse Mutability: Why Spatial Locality and 25 ms of Cloud Latency Flip Delta Lake, Apache Iceberg v3, and DuckLake
+title: The cost of updates in Delta Lake, Iceberg and DuckLake
+translation_key: lakehouse-mutability
 date: 2026-12-16
 slug: lakehouse-mutability-locality-cloud-latency
 reading_time: 16 min
 tags: Lakehouse, Delta Lake, Apache Iceberg, DuckLake, DuckDB, Performance
 og_image: /assets/posts/lakehouse-mutability/og-en.png
-summary: Same 0.2% churn, 7.06× less rewrite — until 25 ms of S3 latency flips Delta Lake CoW vs. Deletion Vectors by 5.83×, exposes a 31.25% S3A connector tax, and moves DuckLake's "0 S3 PUT" into 6.14 GB of PostgreSQL WAL. Audited across 4.07M raw HTTP logs.
+summary: I measured how the distribution of updates and storage latency affect reads and writes across three Lakehouse formats.
+abstract: When I updated 0.2% of rows in Delta Lake, Spark rewrote 64 files for scattered updates and just 9 for clustered updates. In a separate test, adding 25 ms of S3 latency reversed the performance ranking of two Delta Lake write strategies.
 ---
 
 ## Same 0.2% churn, 7.06× less rewrite
@@ -207,7 +209,7 @@ If you remember only three operational checks from this entire benchmark, make t
 
 ---
 
-## Honest limits (*Threats to Validity*) and Part 2
+## Limitations and further experiments
 
 Every rigorous benchmark separates what it proved from what remains bounded by experimental design:
 

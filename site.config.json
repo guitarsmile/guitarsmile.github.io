@@ -1,19 +1,158 @@
 {
   "author_name": "Daniel Taborda Afonso",
-  "handle": "guitarsmile",
+  "role": "Senior Data & Analytics Engineer",
   "site_url": "https://danielafonso.dev",
   "custom_domain": "danielafonso.dev",
   "github_url": "https://github.com/guitarsmile",
   "linkedin_url": "https://www.linkedin.com/in/daniel-taborda-afonso-19b306244/",
-  "location": "Brasil · Remoto Global",
+  "study_key": "lakehouse-mutability",
+  "study_code": "https://github.com/guitarsmile/lakehouse-mutability-bench",
   "pt": {
-    "role": "Senior Data & Analytics Engineer · Arquitetura de Dados & IA Aplicada",
-    "tagline": "Projeto plataformas analíticas, arquiteturas Lakehouse e sistemas de IA Generativa com disciplina de Engenharia de Software, modernização em nuvem e testes automatizados.",
-    "meta_description": "Portfólio técnico, arquiteturas e artigos de Engenharia de Dados, Analytics Engineering, modernização de plataformas e IA Generativa Aplicada."
+    "location": "Brasil · Trabalho remoto",
+    "meta_description": "Daniel Taborda Afonso, engenheiro de computação e de dados. Escrevo sobre arquitetura de dados, testes automatizados e meus projetos de infraestrutura e IA.",
+    "tagline": "Engenharia de dados, da origem ao relatório.",
+    "intro": "Sou engenheiro de computação por formação e de dados por profissão. Projeto arquiteturas de dados e desenvolvo pipelines de ETL, das fontes e réplicas aos modelos semânticos.",
+    "personal_note": "Da engenharia de software, trouxe o hábito de testar o que construo. Até meu laboratório em casa tem [30 testes automatizados](/posts/homelab-declarativo-testes-automatizados/).",
+    "question": "Quantos arquivos o Spark reescreve ao atualizar 0,2% de uma tabela?",
+    "study": "Atualizei 64 mil linhas em uma tabela Delta Lake de 32 milhões de registros. Em um teste, espalhei as mudanças pela tabela. No outro, concentrei as alterações nos registros recentes.",
+    "experience_intro": "Tenho mais de oito anos de experiência em tecnologia. Comecei em 2017 como estagiário de TI e passei por infraestrutura, automação de testes e desenvolvimento de software antes de chegar à engenharia de dados.",
+    "jobs": [
+      {
+        "company": "VLI Logística",
+        "date": "Set 2023 – atual",
+        "roles": [
+          {
+            "title": "Senior Analytics Engineer",
+            "context": "Alocação pela MG Info",
+            "text": "Na equipe de Arquitetura Analytics, uso Databricks e Azure para integrar dados dos sistemas operacionais. Também oriento desenvolvedores, avalio soluções técnicas e defino padrões de governança para modelos semânticos.",
+            "impact": "Liderei a migração do Azure Analysis Services para modelos semânticos do Power BI. Desativamos o serviço em desenvolvimento e produção. Na época, a economia em infraestrutura foi de",
+            "result": "cerca de R$\u00a020\u00a0mil por mês."
+          }
+        ]
+      },
+      {
+        "company": "MG Info",
+        "date": "Mar 2023 – atual",
+        "roles": [
+          {
+            "title": "Data & Analytics Engineer",
+            "text": "Antes da alocação na VLI, modernizei data warehouses e migrei processos de ETL com SQL Server, SSIS e Azure Data Factory. Também defini padrões de versionamento e implantação com Azure DevOps."
+          }
+        ]
+      },
+      {
+        "company": "VIASOFT",
+        "date": "Nov 2020 – mar 2023",
+        "roles": [
+          {
+            "title": "Engenheiro de software júnior",
+            "date": "Nov 2021 – mar 2023",
+            "text": "Desenvolvi microsserviços em Java e Spring Boot e interfaces em Angular para um ERP voltado ao agronegócio."
+          },
+          {
+            "title": "Analista de testes automatizados",
+            "date": "Nov 2020 – nov 2021",
+            "text": "Criei testes funcionais e de regressão com Java e Selenium e integrei a execução ao processo de entrega com Jenkins e Docker."
+          }
+        ]
+      },
+      {
+        "company": "Prefeitura de Pato Branco",
+        "date": "Dez 2017 – dez 2019",
+        "roles": [
+          {
+            "title": "Estágio no Centro de Processamento de Dados",
+            "text": "Prestei suporte à Secretaria Municipal de Saúde na manutenção de computadores, redes e infraestrutura de TI."
+          }
+        ]
+      }
+    ],
+    "university": "Universidade Tecnológica Federal do Paraná",
+    "degrees": [
+      {
+        "title": "Especialização em Inteligência Artificial Generativa Aplicada",
+        "date": "Abr 2026 – dez 2027",
+        "text": "Em andamento, com conclusão prevista para dezembro de 2027."
+      },
+      {
+        "title": "Bacharelado em Engenharia de Computação",
+        "date": "Dez 2023",
+        "text": "No TCC, investiguei como estimar o esforço de desenvolvimento de software a partir de requisitos textuais usando processamento de linguagem natural e redes convolucionais em grafos."
+      }
+    ]
   },
   "en": {
-    "role": "Senior Data & Analytics Engineer · Data Architecture & Applied AI",
-    "tagline": "Designing analytical platforms, Lakehouse architectures, and Applied GenAI systems with Software Engineering rigor, cloud modernization, and automated testing.",
-    "meta_description": "Technical portfolio, architectures, and engineering notes on Data Engineering, Analytics Engineering, cloud modernization, and Applied Generative AI."
+    "location": "Brazil · Remote",
+    "meta_description": "Daniel Taborda Afonso, computer engineer and data engineer. I write about data architecture, automated testing and my personal infrastructure and AI projects.",
+    "tagline": "Data engineering, from source to report.",
+    "intro": "I trained as a computer engineer and work as a data engineer. I design data architectures and build ETL pipelines from source systems and replicas to semantic models.",
+    "personal_note": "Software engineering taught me to test what I build. Even my home lab has [30 automated tests](/en/posts/declarative-homelab-automated-testing/).",
+    "question": "How many files does Spark rewrite when you update 0.2% of a table?",
+    "study": "I updated 64,000 rows in a Delta Lake table with 32 million records. I compared changes scattered across the table with changes concentrated in the most recent records.",
+    "experience_intro": "I started as an IT intern in 2017. I now have over eight years of experience in technology across IT infrastructure, test automation, software development and data engineering.",
+    "jobs": [
+      {
+        "company": "VLI Logística",
+        "date": "Sep 2023 – present",
+        "roles": [
+          {
+            "title": "Senior Analytics Engineer",
+            "context": "Client assignment through MG Info",
+            "text": "On the Analytics Architecture team, I use Databricks and Azure to integrate data from operational systems. I also mentor developers, evaluate technical solutions and define governance standards for semantic models.",
+            "impact": "I led the migration from Azure Analysis Services to Power BI semantic models. We retired the service in development and production. At the time, this reduced monthly infrastructure costs by",
+            "result": "about BRL\u00a020,000."
+          }
+        ]
+      },
+      {
+        "company": "MG Info",
+        "date": "Mar 2023 – present",
+        "roles": [
+          {
+            "title": "Data & Analytics Engineer",
+            "text": "Before joining the VLI project, I modernized data warehouses and migrated ETL pipelines using SQL Server, SSIS and Azure Data Factory. I also defined version control and deployment standards in Azure DevOps."
+          }
+        ]
+      },
+      {
+        "company": "VIASOFT",
+        "date": "Nov 2020 – Mar 2023",
+        "roles": [
+          {
+            "title": "Junior Software Engineer",
+            "date": "Nov 2021 – Mar 2023",
+            "text": "I built Java and Spring Boot microservices and Angular interfaces for an ERP platform serving the agribusiness sector."
+          },
+          {
+            "title": "Test Automation Analyst",
+            "date": "Nov 2020 – Nov 2021",
+            "text": "I wrote functional and regression tests using Java and Selenium and integrated them into the delivery pipeline with Jenkins and Docker."
+          }
+        ]
+      },
+      {
+        "company": "Pato Branco City Hall",
+        "date": "Dec 2017 – Dec 2019",
+        "roles": [
+          {
+            "title": "IT Intern, Data Processing Center",
+            "text": "I supported the municipal health department by maintaining computers, networks and IT infrastructure."
+          }
+        ]
+      }
+    ],
+    "university": "Federal University of Technology – Paraná",
+    "degrees": [
+      {
+        "title": "Postgraduate specialization in Applied Generative AI",
+        "date": "Apr 2026 – Dec 2027",
+        "text": "In progress, expected to graduate in December 2027."
+      },
+      {
+        "title": "BSc in Computer Engineering",
+        "date": "Dec 2023",
+        "text": "My thesis explored how natural language processing and graph convolutional networks can estimate software development effort from written requirements."
+      }
+    ]
   }
 }

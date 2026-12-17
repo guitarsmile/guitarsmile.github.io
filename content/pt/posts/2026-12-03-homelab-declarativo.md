@@ -1,10 +1,12 @@
 ---
-title: Por que coloquei 30 testes automatizados (pytest + testinfra) no meu próprio Homelab
+title: Por que escrevi 30 testes automatizados para o meu homelab
+translation_key: homelab
 date: 2026-12-03
 slug: homelab-declarativo-testes-automatizados
 reading_time: 5 min
 tags: Infrastructure as Code, Ansible, pytest, Zero-Trust, Engenharia de Dados
-summary: Como aplicar disciplina de Engenharia de Software, CI/CD e validação negativa de segurança transforma um laboratório pessoal em uma plataforma reproduzível e pronta para workloads de dados e IA.
+summary: Como uso pytest e testinfra para verificar o isolamento da rede, a restauração de backups e os desvios de configuração.
+abstract: Dividi os testes em três grupos. O primeiro inspeciona o código antes da implantação. O segundo verifica o ambiente em execução. O terceiro detecta diferenças entre a configuração declarada e a real.
 ---
 
 ## O problema do "servidor artesanal"
@@ -22,7 +24,9 @@ Em vez de empilhar ferramentas sem critério, cada camada nasceu versionada em G
 3. **Containers com fronteira rígida:** toda imagem em produção interna usa tag de versão pinada (nunca `:latest`) e todo bind de porta fica restrito a `127.0.0.1` para evitar o clássico bypass do Docker sobre regras de firewall (`UFW`).
 4. **Backup 3-2-1 só existe depois do restore testado:** criptografia na origem com `restic`, escopo OAuth mínimo (`drive.file`), dump lógico consistente (`pg_dumpall`) antes do snapshot, alertas reais de falha via Telegram e teste de restauração validado byte a byte por **SHA-256**.
 
-## A virada de chave: qualidade verificável em código
+![Visão do homelab. As verificações cobrem os serviços privados de dados e os backups. A publicação no GitHub Pages é independente do ambiente privado.](/assets/posts/homelab/architecture-pt.svg)
+
+## O que os testes verificam
 
 Trazendo minha bagagem de engenharia de software e automação de testes, adicionei uma suíte determinística em **Python (`pytest` + `testinfra`)** dividida em três camadas:
 

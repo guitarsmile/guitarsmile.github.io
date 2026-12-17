@@ -1,11 +1,13 @@
 ---
-title: I Built a 100% Offline AI Assistant on My Own PC — and I Measure It Like Software
+title: How I evaluated my local AI assistant with 66 questions
+translation_key: offline-assistant
 date: 2026-12-09
 slug: offline-local-ai-assistant-rag-measurement
 reading_time: 8 min
 tags: Local AI, RAG, Ollama, Retrieval, Agents, Security
 og_image: /assets/posts/assistente-ia-local/og-en.png
-summary: How a 100% offline personal assistant works (hybrid RAG measured on a golden set, approval-gated agent, mutation tests, and CPU-only voice) and what honest measurement revealed: gains, costs, and what I undid.
+summary: I tested an offline assistant’s retrieval system and measured the latency cost of finding better sources.
+abstract: Hybrid search improved retrieval, especially on follow-up questions, at the cost of a longer wait for the first token. I reverted a prompt change meant to fix one question because it hurt overall retrieval. A narrower rule worked better.
 ---
 
 ## Why offline, and why measure
@@ -28,7 +30,7 @@ On top of it, a dedicated `Modelfile` creates `daniel-assistant` with permanent 
 
 ![100% offline architecture: Python stdlib core, hybrid GPU/RAM offloading of qwen4:35b-a3b, 0 MB VRAM CPU voice worker, and least-privilege security boundary.](/assets/posts/assistente-ia-local/architecture-hardware-en.svg)
 
-## Hybrid RAG: the part I refused to build on vibes
+## How I measured hybrid retrieval quality
 
 Retrieval fuses **BM25 (SQLite FTS5)** and **vectors (`embeddinggemma`, 768d)** with *Reciprocal Rank Fusion* (`k=60`). Each question goes through up to four queries: the original one; one with the last conversation message concatenated (carries the topic without depending on the LLM); an LLM **rewrite** (temperature 0) that swaps colloquial language for the names actually used in the documents; and a fixed query for questions about the assistant itself. After fusion comes a cap of 6 chunks per file and, only on conversation continuations, the LLM reorders the top chunks, placing documentation ahead of code.
 
@@ -71,7 +73,7 @@ The security lesson is the same in both cases: **the tool surface is both an att
 - **Telemetry without conversation text:** 👍/👎 ratings, median and p90 latency, and tools with errors. Exporting candidates for evaluation is **refused inside Git repositories**, since conversations are personal.
 - **Offline coding agent (`OpenCode`):** a second terminal profile with `edit` and `bash` in "ask first" mode. It started on Ollama (`qwen4-coder`, `64k` context), where it fixed 3 subtle bugs (timezones, `0.0` falsy value, and *symlink traversal*) validated with `pytest` 4/4, and later gained an on-demand launcher on `Basalt` (up to `256k` context) for longer sessions.
 
-## Trade-offs that hurt (and one I undid)
+## Costs and decisions I revisited
 
 Not everything worked, and that is exactly what I documented:
 

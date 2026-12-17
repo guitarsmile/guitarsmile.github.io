@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 462" width="920" height="462" role="img" aria-labelledby="title">
+  <title id="title">Serviços do laboratório e portfólio público independente</title>
+  <style>
+    text { font-family: system-ui, sans-serif; text-anchor: middle; }
+    .title { font-size: 19px; font-weight: 650; fill: #edf3fa; }
+    .detail { font-size: 16px; fill: #b8c6d8; }
+  </style>
+  <rect width="920" height="462" fill="#0b1220"/>
+  <rect x="25" y="25" width="870" height="330" rx="14" fill="#0d2029" stroke="#41ac96"/>
+  <text x="460" y="65" font-size="20" font-weight="600" fill="#6edbc0">Laboratório privado · Debian 13 · Ansible · Tailscale</text>
+  <rect x="64" y="95" width="365" height="96" rx="9" fill="#162236" stroke="#364962"/>
+  <text class="title" x="246" y="134">Dados e orquestração</text>
+  <text class="detail" x="246" y="162">PostgreSQL 17 · pgvector · n8n</text>
+  <rect x="491" y="95" width="365" height="96" rx="9" fill="#162236" stroke="#364962"/>
+  <text class="title" x="673" y="134">IA local sob demanda</text>
+  <text class="detail" x="673" y="162">GPU · modelos locais · grafos</text>
+  <rect x="64" y="226" width="365" height="96" rx="9" fill="#162236" stroke="#364962"/>
+  <text class="title" x="246" y="265">Backup e restauração</text>
+  <text class="detail" x="246" y="293">Restic · pg_dumpall · SHA-256</text>
+  <rect x="491" y="226" width="365" height="96" rx="9" fill="#162236" stroke="#364962"/>
+  <text class="title" x="673" y="265">Validação</text>
+  <text class="detail" x="673" y="293">30 testes · pytest · testinfra</text>
+  <rect x="25" y="377" width="870" height="61" rx="10" fill="#0e2637" stroke="#397b9e"/>
+  <text x="460" y="414" font-size="18" font-weight="550" fill="#83d4f8">Portfólio público · GitHub Pages · danielafonso.dev</text>
+</svg>

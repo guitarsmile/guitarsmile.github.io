@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 44">
+  <title>Daniel Afonso</title>
+  <style>path {fill: #03699d} @media (prefers-color-scheme: dark) {path {fill: #38bdf8}}</style>
+  <path fill-rule="evenodd" d="M1 3h15C29 3 38 9.2 38 21.5S29 40 16 40H1v-1.6l3.6-.45c1.7-.2 2.4-.9 2.4-2.9V8c0-1.9-.7-2.6-2.4-2.85L1 4.6Zm12 2v30c0 2.2 1.2 3 4.7 3C27 38 31 31.7 31 21.6 31 11 26.7 5 16.4 5Z"/>
+  <path d="M44.3 2h1.85l13.07 32.5c1.13 2.74 1.9 3.5 4.78 3.9V40H48.5v-1.6c4.92-.55 5.22-1.33 4.15-4.18l-2.6-6.72H36.9l-2.1 5.95c-1.12 3.38-.69 4.3 4.32 4.95V40H26.5v-1.6c3.5-.55 4.45-1.4 5.8-4.75ZM37.7 25.4h11.54L43.36 10.2Z" fill-rule="evenodd"/>
+</svg>

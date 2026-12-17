@@ -1,10 +1,12 @@
 ---
-title: Why I Built a 30-Test Automated Quality Gate (pytest + testinfra) for My Own Homelab
+title: Why I wrote 30 automated tests for my homelab
+translation_key: homelab
 date: 2026-12-03
 slug: declarative-homelab-automated-testing
 reading_time: 5 min
 tags: Infrastructure as Code, Ansible, pytest, Zero-Trust, Data Engineering
-summary: How applying Software Engineering discipline, idempotent IaC, and negative security assertions turns a personal lab into a reproducible platform ready for Data and Applied AI workloads.
+summary: How I use pytest and testinfra to check network isolation, backup recovery and configuration drift.
+abstract: I split the tests into three groups. One inspects code before deployment, another checks the running environment, and the third detects differences between the declared and actual configuration.
 ---
 
 ## Avoiding the "artisanal server" trap
@@ -22,7 +24,9 @@ Every layer was designed incrementally with an explicit *Definition of Done* and
 3. **Strict container boundaries:** every core image uses pinned semantic tags (never `:latest`), and published ports bind strictly to `127.0.0.1` to prevent Docker's iptables rules from bypassing host firewall policies.
 4. **Backups only count after a real restore:** client-side encrypted `restic` snapshots using least-privilege OAuth (`drive.file`), consistent logical `pg_dumpall` dumps before snapshots, live Telegram failure alerts, and an end-to-end restore verified byte-for-byte with **SHA-256**.
 
-## The differentiator: executable verification
+![Homelab overview. Tests cover private data services and backups. Publishing to GitHub Pages is independent of the private environment.](/assets/posts/homelab/architecture-en.svg)
+
+## What the tests check
 
 Drawing from my background in Software Engineering and test automation, I built a deterministic **Python (`pytest` + `testinfra`)** test suite across three layers:
 
