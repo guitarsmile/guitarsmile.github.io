@@ -35,6 +35,9 @@ class Post:
     body_html: str
     source_path: Path
     og_image: str = ""
+    topic: str = "engineering"
+    tags: str = ""
+    cover: str = ""
 
     @property
     def url_path(self) -> str:
@@ -307,6 +310,9 @@ def load_posts(lang: str) -> list[Post]:
                 body_html=body_html,
                 source_path=path,
                 og_image=meta.get("og_image", ""),
+                topic=meta.get("topic", "engineering"),
+                tags=meta.get("tags", ""),
+                cover=meta.get("cover", ""),
             )
         )
     posts.sort(key=lambda p: p.date, reverse=True)
@@ -315,6 +321,10 @@ def load_posts(lang: str) -> list[Post]:
 
 def home(lang: str) -> str:
     return "/en/" if lang == "en" else "/"
+
+
+def archive(lang: str) -> str:
+    return "/en/articles/" if lang == "en" else "/artigos/"
 
 
 def date_label(date: str, lang: str) -> str:
@@ -332,6 +342,13 @@ def render_shell(cfg: dict, lang: str, title: str, description: str, body: str,
     locale, other = ("en", "pt-BR") if en else ("pt-BR", "en")
     base = cfg["site_url"].rstrip("/")
     root = home(lang)
+    index = archive(lang)
+    active = ' aria-current="page"' if path == index else (' aria-current="location"' if article else '')
+    archive_assets = ""
+    if path == index:
+        archive_assets = """
+  <link rel="stylesheet" href="/assets/archive.css">
+  <script type="module" src="/assets/archive.js"></script>"""
     other_root = home("pt" if en else "en")
     canonical = html.escape(base + path)
     image = html.escape(og_image or f"/assets/profile-{lang}.png")
@@ -372,7 +389,7 @@ def render_shell(cfg: dict, lang: str, title: str, description: str, body: str,
   <link rel="preload" href="/assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/site.css">
-  <script defer src="/assets/site.js"></script>
+  <script defer src="/assets/site.js"></script>{archive_assets}
 </head>
 <body>
   <a class="skip" href="#main">{"Skip to content" if en else "Pular para o conteúdo"}</a>
@@ -382,7 +399,7 @@ def render_shell(cfg: dict, lang: str, title: str, description: str, body: str,
       <nav aria-label="{'Main' if en else 'Principal'}">
         <a href="{root}#projects">{"Study" if en else "Estudo"}</a>
         <a href="{root}#experience">{"Experience" if en else "Trajetória"}</a>
-        <a href="{root}#writing">{"Articles" if en else "Artigos"}</a>
+        <a href="{index}"{active}>{"Articles" if en else "Artigos"}</a>
         <a href="{root}#education">{"Education" if en else "Formação"}</a>
       </nav>
       <div class="tools">
@@ -400,7 +417,7 @@ def render_shell(cfg: dict, lang: str, title: str, description: str, body: str,
       </div>
     </div>
   </header>
-  <main class="{'wrap' if article else 'home'}" id="main">{body}</main>
+  <main class="{'home' if path == root else 'wrap'}" id="main">{body}</main>
   <footer>
     <div class="wrap foot">
       {brand}
@@ -488,10 +505,11 @@ def render_home(cfg: dict, lang: str, posts: list[Post]) -> str:
     role = html.escape(cfg["role"])
     featured = next((p for p in posts if p.translation_key == cfg["study_key"]), None)
     study = render_study(cfg, lang, featured) if featured else '<div id="projects"></div>'
+    recent = [p for p in posts if p != featured][:2]
     articles = "".join(f"""<a class="entry note" href="{p.url_path}">
         <small><time datetime="{p.date}">{date_label(p.date, lang)}</time> · {html.escape(p.reading_time)}</small>
         <div><h3>{html.escape(p.title)}</h3><p>{html.escape(p.summary)}</p></div>{arrow()}
-      </a>""" for p in posts)
+      </a>""" for p in recent)
     education = "".join(f"""<div class="entry">
         <small>{html.escape(degree['date'])}</small>
         <div><h3>{html.escape(degree['title'])}</h3><p>{html.escape(degree['text'])}</p></div>
@@ -525,7 +543,10 @@ def render_home(cfg: dict, lang: str, posts: list[Post]) -> str:
       {jobs}
     </section>
     <section id="writing" class="wrap listing">
-      <h2>{"Technical articles" if en else "Artigos técnicos"}</h2>
+      <header class="writing-heading">
+        <h2>{"Technical articles" if en else "Artigos técnicos"}</h2>
+        <a href="{archive(lang)}">{"View all articles" if en else "Ver todos os artigos"} {arrow()}</a>
+      </header>
       {articles}
     </section>
     <section id="education" class="wrap listing">
@@ -538,9 +559,105 @@ def render_home(cfg: dict, lang: str, posts: list[Post]) -> str:
                         body, home(lang), home("pt" if en else "en"))
 
 
+def archive_entry(cfg: dict, post: Post, lead: bool) -> str:
+    en = post.lang == "en"
+    topic = html.escape(cfg["topics"][post.topic][post.lang])
+    cover = post.cover or f"/assets/covers/{post.topic}.svg"
+    if not post.cover and not (ROOT / cover.lstrip("/")).is_file():
+        cover = "/assets/covers/data.svg"
+    return f"""<article class="paper{' lead' if lead else ''}" data-topic="{html.escape(post.topic)}"
+          data-tags="{html.escape(post.tags)}">
+        <a href="{post.url_path}" aria-label="{html.escape(post.title)}">
+          <img class="cover-art" alt="" width="880" height="520" src="{html.escape(cover)}"
+              {'fetchpriority="high"' if lead else 'loading="lazy"'} decoding="async">
+          <div class="paper-copy">
+            <div class="paper-info"><span>{topic}</span>
+              <small><time datetime="{post.date}">{date_label(post.date, post.lang)}</time> · {post.reading_time}</small>
+            </div>
+            <h2>{html.escape(post.title)}</h2>
+            <p>{html.escape(post.summary)}</p>
+            <span class="read">{"Read article" if en else "Ler artigo"} {arrow()}</span>
+          </div>
+        </a>
+      </article>"""
+
+
+def render_archive(cfg: dict, lang: str, posts: list[Post]) -> str:
+    en = lang == "en"
+    loc = cfg[lang]
+    name = html.escape(cfg["author_name"])
+    title = "Technical articles" if en else "Artigos técnicos"
+    search = "Search articles" if en else "Buscar artigos"
+    filters = []
+    topics = {post.topic for post in posts}
+    unknown = topics.difference(cfg["topics"])
+    if unknown:
+        raise ValueError(f"Unknown article topics: {sorted(unknown)}")
+    for key, labels in cfg["topics"].items():
+        if key not in topics:
+            continue
+        label = html.escape(labels[lang])
+        short = html.escape(labels.get("short_" + lang, ""))
+        text = f'<span>{label}</span><span class="short">{short}</span>' if short else label
+        filters.append(f'<button type="button" data-topic="{html.escape(key)}" aria-label="{label}" '
+                       f'aria-pressed="false">{text}</button>')
+    entries = "\n".join(archive_entry(cfg, post, i == 0) for i, post in enumerate(posts))
+    base = cfg["site_url"].rstrip("/")
+    collection = {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": title,
+        "url": base + archive(lang),
+        "inLanguage": "en" if en else "pt-BR",
+        "author": {"@type": "Person", "name": cfg["author_name"], "url": base + home(lang)},
+        "mainEntity": {
+            "@type": "ItemList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": i, "name": p.title, "url": base + p.url_path}
+                for i, p in enumerate(posts, start=1)
+            ],
+        },
+    }
+    structured = json.dumps(collection, ensure_ascii=False).replace("<", "\\u003c")
+    body = f"""
+    <script type="application/ld+json">{structured}</script>
+    <div class="archive">
+      <header class="archive-head">
+        <a class="eyebrow" href="{home(lang)}">{name}</a>
+        <h1>{"Technical <em>articles</em>" if en else "Artigos <em>técnicos</em>"}</h1>
+        <p>{html.escape(loc["articles_intro"])}</p>
+        <a class="rss-link" href="{home(lang)}feed.xml">
+          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="currentColor">
+            <circle cx="4" cy="16" r="1.7"/>
+            <path d="M2.5 9.5a8 8 0 0 1 8 8M2.5 3a14.5 14.5 0 0 1 14.5 14.5" stroke="currentColor"
+              stroke-width="1.7" stroke-linecap="round" fill="none"/>
+          </svg>{"RSS feed" if en else "Feed RSS"}
+        </a>
+      </header>
+      <div class="explore" hidden>
+        <div class="topics" role="group" aria-label="{'Filter by topic' if en else 'Filtrar por assunto'}">
+          <button type="button" data-topic="" aria-pressed="true">{"All" if en else "Todos"}</button>
+          {''.join(filters)}
+        </div>
+        <label class="search">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.7" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+          <input type="search" aria-label="{search}" placeholder="{search}" maxlength="100" autocomplete="off">
+        </label>
+      </div>
+      <div class="results"><span role="status"></span>
+        <button type="button" hidden>{"Clear filters" if en else "Limpar filtros"}</button>
+      </div>
+      <div class="papers">{entries}</div>
+      <button class="more" type="button" hidden>{"Show more articles" if en else "Mostrar mais artigos"} {arrow()}</button>
+    </div>"""
+    return render_shell(cfg, lang, f'{title} — {cfg["author_name"]}', loc["articles_description"], body,
+                        archive(lang), archive("pt" if en else "en"))
+
+
 def render_post(cfg: dict, post: Post, alt_post_url: str) -> str:
     en = post.lang == "en"
-    back = f'<a href="{home(post.lang)}#writing">← {"All articles" if en else "Todos os artigos"}</a>'
+    back = f'<a href="{archive(post.lang)}">← {"All articles" if en else "Todos os artigos"}</a>'
     toc = ""
     jump = ""
     if 'id="takeaways"' in post.body_html:
@@ -649,6 +766,13 @@ def main() -> None:
     (DIST / "en" / "index.html").write_text(render_home(cfg, "en", posts_en), encoding="utf-8")
 
     all_paths = ["/", "/en/"]
+    for lang, posts in (("pt", posts_pt), ("en", posts_en)):
+        path = archive(lang)
+        target = DIST / path.lstrip("/") / "index.html"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(render_archive(cfg, lang, posts), encoding="utf-8")
+        all_paths.append(path)
+
     for posts, translations in ((posts_pt, posts_en), (posts_en, posts_pt)):
         alternate = translation_index(translations)
         for p in posts:

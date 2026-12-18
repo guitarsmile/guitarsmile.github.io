@@ -3,6 +3,7 @@
 import json
 import tempfile
 import unittest
+from dataclasses import replace
 from html.parser import HTMLParser
 from pathlib import Path
 from unittest.mock import patch
@@ -152,13 +153,15 @@ class Portfolio(unittest.TestCase):
 
     def test_article_navigation_and_reading_time(self):
         for lang in ("pt", "en"):
-            homepage = self.pages[build.home(lang)]
+            archive = self.pages[build.archive(lang)]
             for post in build.load_posts(lang):
                 with self.subTest(path=post.url_path):
                     page = self.pages[post.url_path]
                     self.assertIn(f' · {post.reading_time}</p>', page.text)
-                    entry = homepage.text.split(f'class="entry note" href="{post.url_path}">')[1].split("</a>")[0]
+                    entry = archive.text.split(f'<a href="{post.url_path}"')[1].split("</a>")[0]
                     self.assertIn(f' · {post.reading_time}</small>', entry)
+                    self.assertEqual(len(page.find("a", href=build.archive(lang))), 3)
+                    page.one("a", href=build.archive(lang), **{"aria-current": "location"})
                     self.assertNotIn("{#takeaways}", page.text)
                     links = page.find("a", href="#takeaways")
                     self.assertEqual(len(links), len(page.find("h3", id="takeaways")))
@@ -167,6 +170,73 @@ class Portfolio(unittest.TestCase):
                         page.one("h3", id="takeaways", tabindex="-1")
                         self.assertLess(page.text.index('href="#takeaways"'), page.text.index('<details class="toc">'))
                         self.assertGreater(int(post.reading_time.split()[0]), 20)
+
+    def test_archive(self):
+        for lang, other in (("pt", "en"), ("en", "pt")):
+            index, alternate = build.archive(lang), build.archive(other)
+            page = self.pages[index]
+            page.one("a", href=index, **{"aria-current": "page"})
+            page.one("a", hreflang="en" if lang == "pt" else "pt-BR", href=alternate)
+            page.one("link", rel="alternate", href=self.base + alternate)
+            page.one("a", href=build.home(lang) + "feed.xml", **{"class": "rss-link"})
+            page.one("input", type="search")
+            page.one("div", **{"class": "explore", "hidden": None})
+            posts = build.load_posts(lang)
+            self.assertEqual([a["href"] for a in page.find("a") if "/posts/" in a["href"]],
+                             [p.url_path for p in posts])
+            self.assertEqual([a["data-tags"] for a in page.find("article")], [p.tags for p in posts])
+            self.assertTrue(all("hidden" not in a for a in page.find("article")))
+            self.assertEqual({a.get("data-topic") for a in page.find("button") if a.get("data-topic")},
+                             {p.topic for p in posts})
+            covers = page.find("img", **{"class": "cover-art"})
+            self.assertEqual(len(covers), len(posts))
+            for image in covers:
+                src = image["src"]
+                if src.endswith(".svg"):
+                    ElementTree.parse(self.dist / src.lstrip("/"))
+            home = self.pages[build.home(lang)]
+            home.one("section", id="writing")
+            self.assertEqual(len(home.find("a", href=index)), 2)
+            recent = [p for p in posts if p.translation_key != self.config["study_key"]][:2]
+            self.assertEqual([a["href"] for a in home.find("a", **{"class": "entry note"})],
+                             [p.url_path for p in recent])
+            for post in recent:
+                entry = home.text.split(f'class="entry note" href="{post.url_path}">')[1].split("</a>")[0]
+                self.assertIn(f' · {post.reading_time}</small>', entry)
+
+    def test_archive_metadata_and_assets(self):
+        for lang in ("pt", "en"):
+            index = build.archive(lang)
+            page = self.pages[index]
+            data = json.loads(page.text.split('<script type="application/ld+json">')[1].split("</script>")[0])
+            self.assertEqual(data["url"], self.base + index)
+            self.assertEqual(data["inLanguage"], page.one("html")["lang"])
+            self.assertEqual(data["author"]["name"], self.config["author_name"])
+            self.assertEqual([item["url"] for item in data["mainEntity"]["itemListElement"]],
+                             [self.base + p.url_path for p in build.load_posts(lang)])
+        for path, page in self.pages.items():
+            is_archive = path in ("/artigos/", "/en/articles/")
+            self.assertEqual(bool(page.find("script", src="/assets/archive.js")), is_archive)
+            self.assertEqual(bool(page.find("link", href="/assets/archive.css")), is_archive)
+
+    def test_growing_archive_and_home_limit(self):
+        for lang in ("pt", "en"):
+            posts = build.load_posts(lang)
+            featured = next(p for p in posts if p.translation_key == self.config["study_key"])
+            many = [replace(featured, slug=f"post-{i}", translation_key=f"new-{i}") for i in range(25)]
+            for additions in ([], many[:1], many):
+                items = [featured, *additions]
+                home = Page(build.render_home(self.config, lang, items))
+                index = Page(build.render_archive(self.config, lang, items))
+                self.assertEqual([a["href"] for a in home.find("a", **{"class": "entry note"})],
+                                 [p.url_path for p in additions[:2]])
+                self.assertEqual(len(index.find("article")), len(items))
+                index.one("article", **{"class": "paper lead"})
+                self.assertEqual(len(index.find("a", href=featured.url_path)), 1)
+            escaped = build.render_archive(self.config, lang, [replace(featured, title="</script> & <exemplo>")])
+            self.assertNotIn("</script> & <exemplo>", escaped)
+            with self.assertRaises(ValueError):
+                build.render_archive(self.config, lang, [replace(featured, topic="invalid-topic")])
 
     def test_table_hints(self):
         for path, page in self.pages.items():

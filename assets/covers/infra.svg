@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 520" width="880" height="520" fill="none" stroke-linejoin="round">
+<defs>
+<radialGradient id="night"><stop stop-color="#163758"/><stop offset="1" stop-color="#0b172a"/></radialGradient>
+<radialGradient id="halo"><stop stop-color="#8edcff"/><stop offset=".24" stop-color="#31adfc" stop-opacity=".6"/><stop offset="1" stop-color="#0874fc" stop-opacity="0"/></radialGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M0 40V0H40" stroke="#7badde" opacity=".19"/></pattern>
+<pattern id="markers" width="160" height="120" patternUnits="userSpaceOnUse"><path d="M75 40h10m-5-5v10" stroke="#70b6f5" opacity=".35"/></pattern>
+</defs>
+<rect width="880" height="520" fill="url(#night)"/><rect width="880" height="520" fill="url(#grid)"/><rect width="880" height="520" fill="url(#markers)"/>
+<defs>
+<linearGradient id="lid" x1="0" x2="1" y1=".5" y2="1"><stop stop-color="#0d2b59"/><stop offset="1" stop-color="#218ace"/></linearGradient>
+<linearGradient id="face"><stop stop-color="#0d2045"/><stop offset="1" stop-color="#155486"/></linearGradient>
+<g id="machine" stroke="#69d7ff" stroke-width="2">
+<path d="M440 54 698 145 440 236 182 145Z" fill="url(#lid)"/>
+<path d="M182 145 440 236V294L182 203Z" fill="#0b1c35"/>
+<path d="M698 145 440 236V294L698 203Z" fill="url(#face)"/>
+<path d="M288,192 288,228" stroke="#3a92ce" stroke-width="3"/>
+<path d="M295,195 295,231" stroke="#3a92ce" stroke-width="3"/>
+<path d="M302,197 302,233" stroke="#3a92ce" stroke-width="3"/>
+<path d="M309,200 309,236" stroke="#3a92ce" stroke-width="3"/>
+<path d="M316,202 316,238" stroke="#3a92ce" stroke-width="3"/>
+<path d="M323,205 323,241" stroke="#3a92ce" stroke-width="3"/>
+<path d="M330,207 330,243" stroke="#3a92ce" stroke-width="3"/>
+<path d="M337,210 337,246" stroke="#3a92ce" stroke-width="3"/>
+<path d="M344,212 344,248" stroke="#3a92ce" stroke-width="3"/>
+<path d="M351,215 351,251" stroke="#3a92ce" stroke-width="3"/>
+<path d="M358,217 358,253" stroke="#3a92ce" stroke-width="3"/>
+<path d="M365,220 365,256" stroke="#3a92ce" stroke-width="3"/>
+<path d="M372,222 372,258" stroke="#3a92ce" stroke-width="3"/>
+<path d="M379,224 379,260" stroke="#3a92ce" stroke-width="3"/>
+<path d="M386,227 386,263" stroke="#3a92ce" stroke-width="3"/>
+<path d="M393,229 393,265" stroke="#3a92ce" stroke-width="3"/>
+<path d="M400,232 400,268" stroke="#3a92ce" stroke-width="3"/>
+<path d="M407,234 407,270" stroke="#3a92ce" stroke-width="3"/>
+<g transform="translate(210 183)"><circle r="18" fill="url(#halo)"/><circle r="3" fill="#daffff"/></g>
+<g transform="translate(228 189)"><circle r="18" fill="url(#halo)"/><circle r="3" fill="#daffff"/></g>
+<g transform="translate(246 196)"><circle r="18" fill="url(#halo)"/><circle r="3" fill="#daffff"/></g>
+<path d="M464,250 522,230" stroke="#40c8fb" stroke-width="7"/>
+<path d="M533,225 591,205" stroke="#40c8fb" stroke-width="7"/>
+<path d="M602,201 660,181" stroke="#40c8fb" stroke-width="7"/>
+<path d="M414,63 672,154" stroke-width="1.2" opacity=".4"/>
+<path d="M466,63 208,154" stroke-width="1.2" opacity=".4"/>
+<path d="M388,72 646,163" stroke-width="1.2" opacity=".4"/>
+<path d="M492,72 234,163" stroke-width="1.2" opacity=".4"/>
+<path d="M363,81 621,172" stroke-width="1.2" opacity=".4"/>
+<path d="M517,81 259,172" stroke-width="1.2" opacity=".4"/>
+<path d="M337,90 595,181" stroke-width="1.2" opacity=".4"/>
+<path d="M543,90 285,181" stroke-width="1.2" opacity=".4"/>
+<path d="M311,100 569,190" stroke-width="1.2" opacity=".4"/>
+<path d="M569,100 311,190" stroke-width="1.2" opacity=".4"/>
+<path d="M285,109 543,200" stroke-width="1.2" opacity=".4"/>
+<path d="M595,109 337,200" stroke-width="1.2" opacity=".4"/>
+<path d="M259,118 517,209" stroke-width="1.2" opacity=".4"/>
+<path d="M621,118 363,209" stroke-width="1.2" opacity=".4"/>
+<path d="M234,127 492,218" stroke-width="1.2" opacity=".4"/>
+<path d="M646,127 388,218" stroke-width="1.2" opacity=".4"/>
+<path d="M208,136 466,227" stroke-width="1.2" opacity=".4"/>
+<path d="M672,136 414,227" stroke-width="1.2" opacity=".4"/>
+</g></defs>
+<use href="#machine" y="172"/>
+<use href="#machine" y="86"/>
+<use href="#machine" y="0"/>
+<path d="M182,50 182,410" stroke="#85dcff" stroke-width="1.4" stroke-dasharray="4 6" opacity=".72"/>
+<path d="M698,50 698,410" stroke="#85dcff" stroke-width="1.4" stroke-dasharray="4 6" opacity=".72"/>
+<path d="M440,141 440,501" stroke="#85dcff" stroke-width="1.4" stroke-dasharray="4 6" opacity=".72"/>
+</svg>

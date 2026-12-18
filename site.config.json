@@ -7,7 +7,15 @@
   "linkedin_url": "https://www.linkedin.com/in/daniel-taborda-afonso-19b306244/",
   "study_key": "lakehouse-mutability",
   "study_code": "https://github.com/guitarsmile/lakehouse-mutability-bench",
+  "topics": {
+    "data": {"pt": "Engenharia de dados", "en": "Data engineering", "short_pt": "Dados", "short_en": "Data"},
+    "ai": {"pt": "IA aplicada", "en": "Applied AI", "short_pt": "IA", "short_en": "AI"},
+    "infra": {"pt": "Infraestrutura", "en": "Infrastructure"},
+    "engineering": {"pt": "Engenharia", "en": "Engineering"}
+  },
   "pt": {
+    "articles_intro": "Escrevo sobre o que construo, como testo e o que me faz mudar de ideia.",
+    "articles_description": "Artigos de Daniel Taborda Afonso sobre engenharia de dados, IA aplicada e infraestrutura. Experimentos, resultados e decisões de arquitetura.",
     "location": "Brasil · Trabalho remoto",
     "meta_description": "Daniel Taborda Afonso, engenheiro de computação e de dados. Escrevo sobre arquitetura de dados, testes automatizados e meus projetos de infraestrutura e IA.",
     "tagline": "Engenharia de dados, da origem ao relatório.",
@@ -83,6 +91,8 @@
     ]
   },
   "en": {
+    "articles_intro": "I write about what I build, how I test it and what makes me change my mind.",
+    "articles_description": "Articles by Daniel Taborda Afonso on data engineering, applied AI and infrastructure. Experiments, results and architecture decisions.",
     "location": "Brazil · Remote",
     "meta_description": "Daniel Taborda Afonso, computer engineer and data engineer. I write about data architecture, automated testing and my personal infrastructure and AI projects.",
     "tagline": "Data engineering, from source to report.",

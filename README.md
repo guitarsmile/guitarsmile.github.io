@@ -29,6 +29,15 @@ As famílias [Newsreader](https://fonts.google.com/specimen/Newsreader) e [DM Sa
 - Para incluir um atalho na abertura de um estudo longo, marque um único subtítulo de nível 3 com `{#takeaways}` no fim da linha. A marca não altera os endereços do sumário. O aviso de rolagem aparece apenas nas tabelas mais largas que o espaço disponível.
 - Salve as figuras em `assets/posts/`. Uma imagem Markdown em linha própria recebe legenda e ampliação. Sem JavaScript, o link abre o original. O CSS e o JavaScript são locais e independentes de bibliotecas externas.
 
+## Acervo de artigos
+
+O menu e os links de retorno dos textos abrem [o acervo em português](http://127.0.0.1:8088/artigos/) ou [em inglês](http://127.0.0.1:8088/en/articles/). O endereço antigo `/#writing` continua apontando para a seleção da capa. Ela exibe os dois artigos mais novos além do estudo em destaque. O acervo reúne todos os textos do idioma, em ordem de publicação, com o mais recente em destaque.
+
+- No cabeçalho Markdown das duas traduções, use a mesma chave em `topic` (`data`, `ai`, `infra` ou `engineering`). Cadastre novos assuntos em `topics` no arquivo `site.config.json`. Só aparecem filtros para os assuntos já publicados.
+- Use `tags` para incluir nomes de ferramentas e termos de busca. A pesquisa é feita no navegador, ignora acentos e procura o início das palavras. Um endereço com `?topic=data&q=spark` recupera os filtros.
+- A ilustração padrão fica em `assets/covers/<topic>.svg`. Sem uma arte específica, o gerador usa `data.svg`. Para personalizar só um artigo, informe `cover` com o caminho local a partir de `/assets/` e proporção 880 × 520.
+- O HTML contém todas as chamadas, inclusive para leitores sem JavaScript. Com JavaScript, o acervo mostra o primeiro artigo e mais seis. Cada clique em “Mostrar mais artigos” revela outros seis. A busca sempre percorre todo o acervo.
+
 ## Conferência antes da publicação
 
 Os testes acima geram uma cópia em diretório temporário e verificam links, âncoras, traduções, figuras, metadados, RSS e sitemap. O build normal recria `dist/`. Na prévia, confira ambos os temas e idiomas em 320, 390, 768 e 1440 px. Percorra o menu e o sumário por teclado. Teste a troca de idioma dentro de cada artigo, a ampliação das figuras, o retorno com Esc e a cópia de código. Tabelas e blocos de código devem rolar dentro da própria área.

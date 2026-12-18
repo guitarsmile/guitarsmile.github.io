@@ -1,9 +1,10 @@
 ---
 title: O custo de atualizar dados em Delta Lake, Iceberg e DuckLake
 translation_key: lakehouse-mutability
+topic: data
 date: 2026-12-16
 slug: mutabilidade-lakehouse-localidade-latencia-nuvem
-tags: Lakehouse, Delta Lake, Apache Iceberg, DuckLake, DuckDB, Performance
+tags: Lakehouse, Delta Lake, Apache Iceberg, DuckLake, DuckDB, Apache Spark, ETL, S3, Performance
 og_image: /assets/posts/lakehouse-mutability/og-pt.png
 summary: Comparei duas estratégias de escrita no Delta Lake. Quando acrescentei 25 ms de latência no S3, a mais rápida passou a ser a mais lenta.
 abstract: Ao atualizar 0,2% das linhas em Delta Lake, o Spark reescreveu 64 arquivos com alterações dispersas e apenas 9 com alterações concentradas. Em outro teste, adicionar 25 ms de latência ao S3 inverteu a ordem de desempenho entre duas estratégias de escrita do Delta Lake.

@@ -1,6 +1,7 @@
 ---
 title: Por que escrevi 30 testes automatizados para o meu homelab
 translation_key: homelab
+topic: infra
 date: 2026-12-03
 slug: homelab-declarativo-testes-automatizados
 tags: Infrastructure as Code, Ansible, pytest, Zero-Trust, Engenharia de Dados

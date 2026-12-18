@@ -1,6 +1,7 @@
 ---
 title: How I evaluated my local AI assistant with 66 questions
 translation_key: offline-assistant
+topic: ai
 date: 2026-12-09
 slug: offline-local-ai-assistant-rag-measurement
 tags: Local AI, RAG, Ollama, Retrieval, Agents, Security

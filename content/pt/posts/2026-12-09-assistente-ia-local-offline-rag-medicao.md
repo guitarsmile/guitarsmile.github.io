@@ -1,6 +1,7 @@
 ---
 title: Como avaliei meu assistente de IA local com 66 perguntas
 translation_key: offline-assistant
+topic: ai
 date: 2026-12-09
 slug: assistente-ia-local-offline-rag-medicao
 tags: IA Local, RAG, Ollama, Retrieval, Agentes, Segurança

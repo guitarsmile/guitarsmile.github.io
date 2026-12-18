@@ -1,9 +1,10 @@
 ---
 title: The cost of updates in Delta Lake, Iceberg and DuckLake
 translation_key: lakehouse-mutability
+topic: data
 date: 2026-12-16
 slug: lakehouse-mutability-locality-cloud-latency
-tags: Lakehouse, Delta Lake, Apache Iceberg, DuckLake, DuckDB, Performance
+tags: Lakehouse, Delta Lake, Apache Iceberg, DuckLake, DuckDB, Apache Spark, ETL, S3, Performance
 og_image: /assets/posts/lakehouse-mutability/og-en.png
 summary: I compared two Delta Lake write strategies. With just 25 ms of added S3 latency, the faster one became the slower one.
 abstract: When I updated 0.2% of rows in Delta Lake, Spark rewrote 64 files for scattered updates and just 9 for clustered updates. In a separate test, adding 25 ms of S3 latency reversed the performance ranking of two Delta Lake write strategies.
