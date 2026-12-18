@@ -3,10 +3,9 @@ title: How I evaluated my local AI assistant with 66 questions
 translation_key: offline-assistant
 date: 2026-12-09
 slug: offline-local-ai-assistant-rag-measurement
-reading_time: 8 min
 tags: Local AI, RAG, Ollama, Retrieval, Agents, Security
 og_image: /assets/posts/assistente-ia-local/og-en.png
-summary: I tested an offline assistant’s retrieval system and measured the latency cost of finding better sources.
+summary: I changed the prompt to fix one question. When I reran the tests, average retrieval quality dropped. I rolled back the change.
 abstract: Hybrid search improved retrieval, especially on follow-up questions, at the cost of a longer wait for the first token. I reverted a prompt change meant to fix one question because it hurt overall retrieval. A narrower rule worked better.
 ---
 

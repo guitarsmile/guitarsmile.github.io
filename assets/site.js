@@ -35,6 +35,26 @@ if (navigator.clipboard?.writeText) {
   }
 }
 
+// A largura útil também muda com a fonte carregada e a orientação da tela.
+for (const region of document.querySelectorAll('.table-wrap')) {
+  const hint = region.previousElementSibling;
+  const firstColumn = region.querySelector('th');
+  function updateTable() {
+    hint.hidden = region.scrollWidth <= region.clientWidth;
+    if (hint.hidden) region.removeAttribute('aria-describedby');
+    else region.setAttribute('aria-describedby', hint.id);
+    // Preserve espaço para ler os valores ao lado do nome de cada linha.
+    region.classList.toggle('pin-labels', !hint.hidden && firstColumn.offsetWidth <= region.clientWidth * .45);
+  }
+  updateTable();
+  if ('ResizeObserver' in window) {
+    const observer = new ResizeObserver(updateTable);
+    observer.observe(region);
+    observer.observe(region.querySelector('table'));
+    observer.observe(firstColumn);
+  }
+}
+
 const dialog = document.querySelector('#figure');
 if (dialog?.showModal) {
   const canvas = dialog.querySelector('.canvas');

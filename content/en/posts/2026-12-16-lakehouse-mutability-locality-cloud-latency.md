@@ -3,10 +3,9 @@ title: The cost of updates in Delta Lake, Iceberg and DuckLake
 translation_key: lakehouse-mutability
 date: 2026-12-16
 slug: lakehouse-mutability-locality-cloud-latency
-reading_time: 16 min
 tags: Lakehouse, Delta Lake, Apache Iceberg, DuckLake, DuckDB, Performance
 og_image: /assets/posts/lakehouse-mutability/og-en.png
-summary: I measured how the distribution of updates and storage latency affect reads and writes across three Lakehouse formats.
+summary: I compared two Delta Lake write strategies. With just 25 ms of added S3 latency, the faster one became the slower one.
 abstract: When I updated 0.2% of rows in Delta Lake, Spark rewrote 64 files for scattered updates and just 9 for clustered updates. In a separate test, adding 25 ms of S3 latency reversed the performance ranking of two Delta Lake write strategies.
 ---
 
@@ -195,17 +194,17 @@ Removing those objects from the bucket requires the next garbage-collection stag
 
 ---
 
-## Qualitative architectural decision matrix
+## Choosing a write strategy
 
-I am deliberately not publishing magic numeric cutoffs like *"switch formats at `p = 0.8%`"* — we did not sweep every `(p, locality, RTT, read_rate)` point in this first article, and fabricating thresholds is how bad engineering folklore gets born. Instead, here is a **qualitative decision matrix anchored in our observed regimes (C0–C3)** — explicitly separating the three directly measured quadrants from the directional `C1 + C3` inference for scattered mutations under cloud latency (`C4`, scheduled for Part 2):
+The matrix summarizes the three scenarios I measured. For scattered updates at cloud latency, I combined the results of `C1` and `C3` to form a hypothesis that I still need to test in `C4`. The available data cannot establish a universal churn threshold for switching strategies.
 
 ![Qualitative Architecture Decision Matrix anchored in observed C0–C3 regimes, distinguishing measured cells from C1+C3 inference alongside three operational rules for LGPD deletion, S3 clients, and catalog DB observability.](/assets/posts/lakehouse-mutability/05-architecture-decision-matrix-en.svg)
 
-If you remember only three operational checks from this entire benchmark, make them these:
+### Three practical checks {#takeaways}
 
-1. **Measure spatial locality before choosing CoW vs. MoR.** Knowing your table's churn rate `p` without knowing how many physical files those mutations touch is flying blind. When the vast majority of mutations hit a small set of recent files or well-clustered ranges (as in our `12.5%` hot `lomax_recency` window), CoW with regular maintenance stays highly competitive and free of DV read debt — trading off *time travel* depth when paired with frequent `VACUUM`.
-2. **Audit the S3 client and commit chattiness, not just the file format.** Switching `S3FileIO → HadoopFileIO/S3A` inside the exact same Iceberg v3 table cost `+31.25%` DML wall time, `+38.97%` HTTP requests, and `49.7×` more Puffin bytes read on cold `Q2` at 25 ms. On cloud object storage, round-trips and `Range` policy dominate raw byte volume far earlier than loopback tests reveal.
-3. **Treat compaction + expiration as one pipeline, and monitor the catalog DB.** `REORG PURGE` restores reads without deleting physical files (`713` obsolete Parquets totaling `521.3 MB` + `198 .bin` files remain on S3 until `VACUUM`). And any "zero S3 PUT" design like DuckLake Inline must be budgeted against catalog WAL (`6.14 GB` DML + `1.67 GB` flush), post-flush table retention (`1.26 GB` until `VACUUM FULL`), and flush pauses (`62.6 s`).
+1. **Count how many files each batch touches.** When updates clustered in the most recent 12.5% of records, Copy-on-Write with regular maintenance was competitive and avoided the cost of reading Deletion Vectors. The frequency of `VACUUM` affects how much history remains available for time travel.
+2. **Measure the requests your S3 client makes.** On the same Iceberg v3 table at 25 ms latency, switching from `S3FileIO` to `HadoopFileIO/S3A` increased DML time by 31.25% and request count by 38.97%. The client read 49.7 times as many Puffin bytes on query `Q2`. Check how it uses `Range` to request portions of a file.
+3. **Plan compaction and expiration together.** `REORG PURGE` restored read performance but left 713 obsolete Parquet files (521.3 MB) and 198 `.bin` files on S3 until `VACUUM`. With DuckLake Inline, monitor the catalog too. I measured 6.14 GB of WAL during DML and another 1.67 GB during the 62.6 s flush. After the flush, 1.26 GB remained allocated until `VACUUM FULL`.
 
 ---
 

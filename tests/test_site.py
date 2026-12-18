@@ -141,6 +141,44 @@ class Portfolio(unittest.TestCase):
                     self.assertTrue(img["alt"] and int(img["width"]) and int(img["height"]))
                     ElementTree.parse(self.dist / link["href"].lstrip("/"))
 
+    def test_reading_time(self):
+        prose = "<p>" + "texto " * 180 + "</p>"
+        self.assertEqual(build.estimate_reading_time(prose, "abertura " * 20), "1 min")
+        self.assertEqual(build.estimate_reading_time(prose, "abertura " * 21), "2 min")
+        for heading in ("Referências primárias", "Primary references"):
+            refs = f'<h2 id="section-9">{heading}</h2>' + prose * 4
+            blocks = "".join(f"<{tag}>{prose}</{tag}>" for tag in ("figure", "table", "pre"))
+            self.assertEqual(build.estimate_reading_time(prose + blocks + refs, ""), "3 min")
+
+    def test_article_navigation_and_reading_time(self):
+        for lang in ("pt", "en"):
+            homepage = self.pages[build.home(lang)]
+            for post in build.load_posts(lang):
+                with self.subTest(path=post.url_path):
+                    page = self.pages[post.url_path]
+                    self.assertIn(f' · {post.reading_time}</p>', page.text)
+                    entry = homepage.text.split(f'class="entry note" href="{post.url_path}">')[1].split("</a>")[0]
+                    self.assertIn(f' · {post.reading_time}</small>', entry)
+                    self.assertNotIn("{#takeaways}", page.text)
+                    links = page.find("a", href="#takeaways")
+                    self.assertEqual(len(links), len(page.find("h3", id="takeaways")))
+                    if post.translation_key == "lakehouse-mutability":
+                        page.one("a", href="#takeaways")
+                        page.one("h3", id="takeaways", tabindex="-1")
+                        self.assertLess(page.text.index('href="#takeaways"'), page.text.index('<details class="toc">'))
+                        self.assertGreater(int(post.reading_time.split()[0]), 20)
+
+    def test_table_hints(self):
+        for path, page in self.pages.items():
+            hints = page.find("span", **{"class": "table-hint"})
+            tables = page.find("table")
+            self.assertEqual(len(tables), len(hints), path)
+            self.assertEqual(len(tables), len(page.find("div", role="region", tabindex="0")), path)
+            for index, hint in enumerate(hints, start=1):
+                self.assertIn("hidden", hint)
+                self.assertEqual(hint["id"], f"table-hint-{index}")
+                self.assertIn("Scroll sideways" if path.startswith("/en/") else "Deslize", page.text)
+
     def test_feeds_and_sitemap(self):
         sitemap = ElementTree.parse(self.dist / "sitemap.xml")
         self.assertCountEqual([e.text for e in sitemap.findall(".//{*}loc")], [self.base+p for p in self.pages])
@@ -168,6 +206,7 @@ class Portfolio(unittest.TestCase):
                 self.assertIn("MG Info", experience[vli:mg])
                 self.assertIn("<h4>Data &amp; Analytics Engineer</h4>", experience[mg:])
                 self.assertIn(self.config[lang]["jobs"][0]["roles"][0]["result"], experience[vli:mg])
+                self.assertLess(experience.index("Azure Analysis Services"), experience.index("Databricks"))
 
     def test_study_and_contact(self):
         for path in ["/", "/en/"]:
@@ -177,6 +216,7 @@ class Portfolio(unittest.TestCase):
                 self.assertIn(self.config[field], hrefs)
             self.assertEqual(len(page.find("i", **{"class": "filled"})), 64+9)
             self.assertEqual(len(page.find("i", **{"class": "empty"})), 64-9)
+            page.one("p", **{"class": "takeaway"})
             for section in ("expertise", "experience", "projects", "writing", "education"):
                 page.one("section", id=section)
 

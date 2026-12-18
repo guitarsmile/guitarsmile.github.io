@@ -3,10 +3,9 @@ title: Como avaliei meu assistente de IA local com 66 perguntas
 translation_key: offline-assistant
 date: 2026-12-09
 slug: assistente-ia-local-offline-rag-medicao
-reading_time: 8 min
 tags: IA Local, RAG, Ollama, Retrieval, Agentes, Segurança
 og_image: /assets/posts/assistente-ia-local/og-pt.png
-summary: Testei a busca de um assistente offline e medi quanto tempo custava recuperar referências mais relevantes.
+summary: Mudei o prompt para corrigir uma pergunta. Quando repeti os testes, a qualidade média da busca caiu. Desfiz a mudança.
 abstract: A busca híbrida melhorou os resultados, sobretudo nas continuações de conversa, mas aumentou o tempo até a primeira resposta. Uma tentativa de corrigir uma pergunta no prompt piorou o resultado geral. Desfiz a mudança e adotei uma regra específica.
 ---
 

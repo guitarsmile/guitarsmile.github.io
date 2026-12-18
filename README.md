@@ -25,6 +25,8 @@ As famílias [Newsreader](https://fonts.google.com/specimen/Newsreader) e [DM Sa
 - A abertura destaca o estudo indicado por `study_key` e o repositório em `study_code`. A comparação de 64 e 9 arquivos descreve o ensaio Delta Lake com 0,2% das linhas modificadas. Ao trocar de estudo, revise também `render_study` e o teste dos dados apresentados.
 - Para publicar um artigo, crie um arquivo Markdown em `content/pt/posts/` ou `content/en/posts/`. Use o cabeçalho de um artigo existente como modelo. Mantenha o `slug` de artigos publicados. O campo `summary` vai para a lista, os metadados e o RSS. O campo `abstract` introduz o artigo. Os títulos de nível 2 formam o sumário.
 - Use o mesmo `translation_key` nas duas versões de um artigo. Cada chave deve ser única por idioma. Sem tradução, o seletor abre a página inicial do outro idioma. A ordem e a data dos artigos não determinam os pares.
+- O gerador estima o tempo de leitura de cada tradução a 200 palavras por minuto, com 30 segundos por figura, tabela ou bloco de código. Inclui a abertura e exclui a seção final de referências. A estimativa aparece no índice e no artigo.
+- Para incluir um atalho na abertura de um estudo longo, marque um único subtítulo de nível 3 com `{#takeaways}` no fim da linha. A marca não altera os endereços do sumário. O aviso de rolagem aparece apenas nas tabelas mais largas que o espaço disponível.
 - Salve as figuras em `assets/posts/`. Uma imagem Markdown em linha própria recebe legenda e ampliação. Sem JavaScript, o link abre o original. O CSS e o JavaScript são locais e independentes de bibliotecas externas.
 
 ## Conferência antes da publicação

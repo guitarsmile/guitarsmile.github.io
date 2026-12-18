@@ -11,6 +11,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 import html
 import json
+import math
 from pathlib import Path
 import re
 import shutil
@@ -94,6 +95,8 @@ def markdown_to_html(md_text: str, lang: str) -> tuple[str, list[tuple[str, str]
     copy_label = "Copy" if lang == "en" else "Copiar"
     zoom_label = "Enlarge figure" if lang == "en" else "Ampliar figura"
     table_label = "Data table" if lang == "en" else "Tabela de dados"
+    table_hint = "Scroll sideways to see all columns" if lang == "en" else "Deslize para ver todas as colunas"
+    table_count = 0
     lines = md_text.splitlines()
     out: list[str] = []
     para: list[str] = []
@@ -150,8 +153,12 @@ def markdown_to_html(md_text: str, lang: str) -> tuple[str, list[tuple[str, str]
         if m_h:
             flush_para()
             lvl = len(m_h.group(1))
-            label = render_inline(m_h.group(2))
+            title = m_h.group(2)
             anchor = ""
+            if lvl == 3 and title.endswith(" {#takeaways}"):
+                title = title.removesuffix(" {#takeaways}")
+                anchor = ' id="takeaways" tabindex="-1"'
+            label = render_inline(title)
             if lvl == 2:
                 section = f"section-{len(headings) + 1}"
                 headings.append((section, label))
@@ -211,7 +218,10 @@ def markdown_to_html(md_text: str, lang: str) -> tuple[str, list[tuple[str, str]
                 + "</tr>"
                 for row in body_rows
             )
+            table_count += 1
             out.append(
+                f'<span class="table-hint" id="table-hint-{table_count}" hidden>'
+                f'<span aria-hidden="true">↔</span> {table_hint}</span>'
                 f'<div class="table-wrap" role="region" tabindex="0" aria-label="{table_label}"><table>'
                 f"<thead><tr>{th_html}</tr></thead>"
                 f"<tbody>{tr_html}</tbody>"
@@ -266,6 +276,15 @@ def markdown_to_html(md_text: str, lang: str) -> tuple[str, list[tuple[str, str]
     return "\n".join(out), headings
 
 
+def estimate_reading_time(body_html: str, abstract: str) -> str:
+    """Conta o texto visível e reserva 30 segundos por figura, tabela ou bloco de código."""
+    body = re.split(r"<h2\b[^>]*>(?:Referências|(?:Primary )?References)\b", body_html, maxsplit=1, flags=re.I)[0]
+    prose, blocks = re.subn(r"<(figure|table|pre)\b.*?</\1>", " ", body, flags=re.S)
+    text = abstract + " " + html.unescape(re.sub(r"<[^>]+>", " ", prose))
+    words = sum(any(c.isalnum() for c in token) for token in text.split())
+    return f"{max(1, math.ceil(words / 200 + blocks / 2))} min"
+
+
 def load_posts(lang: str) -> list[Post]:
     posts_dir = ROOT / "content" / lang / "posts"
     if not posts_dir.is_dir():
@@ -280,7 +299,7 @@ def load_posts(lang: str) -> list[Post]:
                 title=meta.get("title", path.stem),
                 date=meta.get("date", "2026-12-03"),
                 slug=meta.get("slug", path.stem),
-                reading_time=meta.get("reading_time", "4 min"),
+                reading_time=estimate_reading_time(body_html, meta.get("abstract") or meta.get("summary", "")),
                 translation_key=meta.get("translation_key", ""),
                 abstract=meta.get("abstract", ""),
                 headings=headings,
@@ -429,6 +448,7 @@ def render_study(cfg: dict, lang: str, post: Post) -> str:
           <p class="eyebrow">{"Featured study" if en else "Estudo em destaque"} <span>Delta Lake</span></p>
           <h2>{html.escape(loc["question"])}</h2>
           <p>{html.escape(loc["study"])}</p>
+          <p class="takeaway">{html.escape(loc["study_takeaway"])}</p>
           <div class="links">
             <a href="{post.url_path}">{"Read the study" if en else "Ler estudo"} {arrow()}</a>
             <a href="{html.escape(cfg['study_code'])}">{"View code" if en else "Ver código"} {arrow(True)}</a>
@@ -453,7 +473,8 @@ def render_job(job: dict) -> str:
         roles.append(f"""<div class="role">
           <div class="row"><h4>{html.escape(role['title'])}</h4>{f'<small>{date}</small>' if date else ''}</div>
           {f'<p class="client">{context}</p>' if context else ''}
-          <p>{html.escape(role['text'])}</p>{outcome}
+          {outcome}
+          <p>{html.escape(role['text'])}</p>
         </div>""")
     return f"""<div class="entry">
         <div class="employer"><h3>{html.escape(job["company"])}</h3><small>{html.escape(job["date"])}</small></div>
@@ -521,6 +542,10 @@ def render_post(cfg: dict, post: Post, alt_post_url: str) -> str:
     en = post.lang == "en"
     back = f'<a href="{home(post.lang)}#writing">← {"All articles" if en else "Todos os artigos"}</a>'
     toc = ""
+    jump = ""
+    if 'id="takeaways"' in post.body_html:
+        label = "Jump to the practical checks" if en else "Ir às três verificações práticas"
+        jump = f'<a class="jump" href="#takeaways">{label} <span aria-hidden="true">↓</span></a>'
     if post.headings:
         items = "".join(f'<li><a href="#{key}">{title}</a></li>' for key, title in post.headings)
         toc = f'<details class="toc"><summary>{"Contents" if en else "Sumário"}</summary><ol>{items}</ol></details>'
@@ -541,6 +566,7 @@ def render_post(cfg: dict, post: Post, alt_post_url: str) -> str:
         <h1>{html.escape(post.title)}</h1>
         <div class="byline"><img width="34" height="34" src="/assets/daniel-afonso.png" alt="">{html.escape(cfg["author_name"])}</div>
         <p class="abstract">{html.escape(post.abstract or post.summary)}</p>
+        {jump}
         {toc}
       </header>
       {post.body_html}

@@ -14,8 +14,9 @@
     "intro": "Sou engenheiro de computação por formação e de dados por profissão. Projeto arquiteturas de dados, desenvolvo pipelines de ETL e acompanho o fluxo de ponta a ponta.",
     "personal_note": "Da engenharia de software, trouxe o hábito de testar o que construo. Até meu laboratório em casa tem [30 testes automatizados](/posts/homelab-declarativo-testes-automatizados/).",
     "question": "Quantos arquivos o Spark reescreve ao atualizar 0,2% de uma tabela?",
-    "study": "Atualizei 64 mil linhas em uma tabela Delta Lake de 32 milhões de registros. Em um teste, espalhei as mudanças pela tabela. No outro, concentrei as alterações nos registros recentes.",
-    "experience_intro": "Tenho mais de oito anos de experiência em tecnologia. Comecei em 2017 como estagiário de TI e passei por infraestrutura, automação de testes e desenvolvimento de software antes de chegar à engenharia de dados.",
+    "study": "Em cada teste, alterei 64 mil linhas de uma tabela com 32 milhões de registros. O Spark reescreveu os 64 arquivos quando espalhei as mudanças pela tabela e apenas 9 quando as concentrei nos registros recentes.",
+    "study_takeaway": "Para estimar o custo de um lote de ETL, vale medir quantos arquivos ele atinge.",
+    "experience_intro": "Comecei como estagiário de TI em 2017. Em mais de oito anos na área, passei por infraestrutura, testes automatizados e desenvolvimento de software. Hoje, ajudo equipes a tomar decisões de arquitetura de dados.",
     "jobs": [
       {
         "company": "VLI Logística",
@@ -24,8 +25,8 @@
           {
             "title": "Senior Analytics Engineer",
             "context": "Alocação pela MG Info",
-            "text": "Na equipe de Arquitetura Analytics, uso Databricks e Azure para integrar dados dos sistemas operacionais. Também oriento desenvolvedores, avalio soluções técnicas e defino padrões de governança para modelos semânticos.",
-            "impact": "Liderei a migração do Azure Analysis Services para modelos semânticos do Power BI. Desativamos o serviço em desenvolvimento e produção. Na época, a economia em infraestrutura foi de",
+            "text": "Na equipe de Arquitetura Analytics, conduzo provas de conceito para avaliar alternativas e oriento os desenvolvedores na escolha da arquitetura. Também desenvolvo pipelines com Databricks e Azure e defino padrões de governança para modelos semânticos.",
+            "impact": "Liderei a migração do Azure Analysis Services para modelos semânticos do Power BI. Desativamos o serviço antigo em desenvolvimento e produção. Na época, a economia em infraestrutura foi de",
             "result": "cerca de R$\u00a020\u00a0mil por mês."
           }
         ]
@@ -88,8 +89,9 @@
     "intro": "I trained as a computer engineer and work as a data engineer. I design data architectures, build ETL pipelines and trace the flow of data end to end.",
     "personal_note": "Software engineering taught me to test what I build. Even my home lab has [30 automated tests](/en/posts/declarative-homelab-automated-testing/).",
     "question": "How many files does Spark rewrite when you update 0.2% of a table?",
-    "study": "I updated 64,000 rows in a Delta Lake table with 32 million records. I compared changes scattered across the table with changes concentrated in the most recent records.",
-    "experience_intro": "I started as an IT intern in 2017. I now have over eight years of experience in technology across IT infrastructure, test automation, software development and data engineering.",
+    "study": "In both tests, I updated 64,000 of the 32 million rows. Spark rewrote all 64 files when I scattered the updates across the table and just 9 when I concentrated them on recent records.",
+    "study_takeaway": "To estimate the cost of an ETL batch, count how many files it touches.",
+    "experience_intro": "I started as an IT intern in 2017 and have spent more than eight years in tech, working in infrastructure, test automation and software development. Today I help teams make data architecture decisions.",
     "jobs": [
       {
         "company": "VLI Logística",
@@ -98,8 +100,8 @@
           {
             "title": "Senior Analytics Engineer",
             "context": "Client assignment through MG Info",
-            "text": "On the Analytics Architecture team, I use Databricks and Azure to integrate data from operational systems. I also mentor developers, evaluate technical solutions and define governance standards for semantic models.",
-            "impact": "I led the migration from Azure Analysis Services to Power BI semantic models. We retired the service in development and production. At the time, this reduced monthly infrastructure costs by",
+            "text": "On the Analytics Architecture team, I build proofs of concept to compare options and guide developers through architecture decisions. I also build data pipelines with Databricks and Azure and set governance standards for semantic models.",
+            "impact": "I led the migration from Azure Analysis Services to Power BI semantic models. This let us retire the service in both development and production. At the time, we cut monthly infrastructure costs by",
             "result": "about BRL\u00a020,000."
           }
         ]

@@ -3,9 +3,8 @@ title: Por que escrevi 30 testes automatizados para o meu homelab
 translation_key: homelab
 date: 2026-12-03
 slug: homelab-declarativo-testes-automatizados
-reading_time: 5 min
 tags: Infrastructure as Code, Ansible, pytest, Zero-Trust, Engenharia de Dados
-summary: Como uso pytest e testinfra para verificar o isolamento da rede, a restauração de backups e os desvios de configuração.
+summary: Queria saber se conseguiria reconstruir meu laboratório do zero. Hoje os testes detectam até configurações alteradas à mão fora do Git.
 abstract: Dividi os testes em três grupos. O primeiro inspeciona o código antes da implantação. O segundo verifica o ambiente em execução. O terceiro detecta diferenças entre a configuração declarada e a real.
 ---
 
