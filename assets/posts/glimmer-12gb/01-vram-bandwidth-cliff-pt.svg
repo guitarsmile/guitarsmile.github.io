@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 476" width="920" height="476" role="img" aria-label="O Abismo dos 12 GiB de VRAM: Vazão de Geração com Orçamento Fixo e Alocação">
+  <defs>
+    <radialGradient id="g-cyan" cx="10%" cy="6%" r="55%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.13"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g-green" cx="90%" cy="92%" r="50%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="920" height="476" rx="14" fill="#0b1220"/>
+  <rect width="920" height="476" rx="14" fill="url(#g-cyan)"/>
+  <rect width="920" height="476" rx="14" fill="url(#g-green)"/>
+  <rect x="0.75" y="0.75" width="918.5" height="474.5" rx="13.5" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="26" y="36" fill="#e6edf7" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="18.0" font-weight="700" letter-spacing="-0.3">O Abismo dos 12 GiB de VRAM: Vazão de Geração com Orçamento Fixo e Alocação</text>
+  <text x="26" y="56" fill="#94a3b8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.4">RTX 5070 12 GiB GDDR7 (672 GB/s) + Ryzen 7 9800X3D DDR5 · quadrado latino 5×5 balanceado · W1 · 0 B swap-in / 0 B swap-out</text>
+  <rect x="24" y="72" width="872" height="380" rx="12" fill="#131c2e" stroke="#22304a" stroke-width="1.3"/>
+  <text x="40" y="112" fill="#94a3b8" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.8" font-weight="600">Glimmer 1.5 NVFP4 (Basalt v0.10)</text>
+  <rect x="382" y="94" width="496" height="28" rx="6" fill="rgba(248,113,113,0.10)" stroke="#f87171" stroke-dasharray="4 3" stroke-width="1.2"/>
+  <text x="392" y="112" fill="#f87171" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="600">INVIÁVEL POR ORÇAMENTO (14,6 + 1,74 GiB &gt; 12 GiB; não sondado)</text>
+  <text x="40" y="165" fill="#e6edf7" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.6" font-weight="600">Glimmer 1.5 INT4 Split (34/53 GPU, sem draft)</text>
+  <text x="40" y="182" fill="#94a3b8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.6">VRAM pico: 10,59 GiB · GPU mediana: 61,5 W</text>
+  <rect x="382" y="153" width="11.98" height="26" rx="4" fill="#f87171" fill-opacity="0.88"/>
+  <text x="403.0" y="171" fill="#f87171" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.4" font-weight="700">9,48 tok/s (1,00×)</text>
+  <text x="40" y="223" fill="#e6edf7" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.6" font-weight="600">Glimmer 1.5 INT4 + DFlash-2 (24/53 GPU)</text>
+  <text x="40" y="240" fill="#94a3b8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.6">VRAM pico: 10,49 GiB · GPU mediana: 48,5 W</text>
+  <rect x="382" y="211" width="23.04" height="26" rx="4" fill="#fbbf24" fill-opacity="0.88"/>
+  <text x="414.0" y="229" fill="#fbbf24" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.4" font-weight="700">18,23 tok/s (1,92×)</text>
+  <text x="40" y="281" fill="#e6edf7" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.6" font-weight="600">Glimmer 1.5 UD-IQ2_XXS (53/53 GPU, 3,08 BPW)</text>
+  <text x="40" y="298" fill="#94a3b8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.6">VRAM pico: 10,98 GiB · GPU mediana: 250,0 W</text>
+  <rect x="382" y="269" width="61.94" height="26" rx="4" fill="#a78bfa" fill-opacity="0.88"/>
+  <text x="452.9" y="287" fill="#a78bfa" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.4" font-weight="700">49,01 tok/s (5,17×)</text>
+  <text x="40" y="339" fill="#e6edf7" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.6" font-weight="600">Qwen4-35B-A3B MoE (Q4_K_M, -ncmoe 24, llama.cpp)</text>
+  <text x="40" y="356" fill="#94a3b8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.6">VRAM pico: 10,88 GiB · GPU mediana: 88,6 W</text>
+  <rect x="382" y="327" width="101.03" height="26" rx="4" fill="#38bdf8" fill-opacity="0.88"/>
+  <text x="492.0" y="345" fill="#38bdf8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.4" font-weight="700">79,94 tok/s (8,43×)</text>
+  <text x="40" y="397" fill="#e6edf7" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.6" font-weight="600">Qwen4-35B-A3B MoE (NVFP4 + DFlash-2, Basalt v0.10)</text>
+  <text x="40" y="414" fill="#94a3b8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.6">VRAM pico: 10,55 GiB · GPU mediana: 146,3 W</text>
+  <rect x="382" y="385" width="336.00" height="26" rx="4" fill="#34d399" fill-opacity="0.88"/>
+  <text x="727.0" y="403" fill="#34d399" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.4" font-weight="700">265,87 tok/s (28,0×)</text>
+</svg>

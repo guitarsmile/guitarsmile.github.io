@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 456" width="920" height="456" role="img" aria-label="Logical 3:1 SWA-2048 KV Economics &amp; Two-Needle Retrieval (40/40 Facts)">
+  <defs>
+    <radialGradient id="g-cyan" cx="10%" cy="6%" r="55%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.13"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g-green" cx="90%" cy="92%" r="50%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="920" height="456" rx="14" fill="#0b1220"/>
+  <rect width="920" height="456" rx="14" fill="url(#g-cyan)"/>
+  <rect width="920" height="456" rx="14" fill="url(#g-green)"/>
+  <rect x="0.75" y="0.75" width="918.5" height="454.5" rx="13.5" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="26" y="36" fill="#e6edf7" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="18.0" font-weight="700" letter-spacing="-0.3">Logical 3:1 SWA-2048 KV Economics &amp; Two-Needle Retrieval (40/40 Facts)</text>
+  <text x="26" y="56" fill="#94a3b8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.4">Left: Logical KV Occupancy (39 SWA + 13 Global, 2 KV heads, d_h=128) · Right: Effective Prefill &amp; Exact Hits</text>
+  <rect x="24" y="72" width="420" height="360" rx="12" fill="#131c2e" stroke="#22304a" stroke-width="1.3"/>
+  <text x="42" y="100" fill="#38bdf8" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13.2" font-weight="700">Logical KV Occupancy by Context Depth</text>
+  <text x="42" y="148" fill="#e6edf7" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.2" font-weight="700">8k</text>
+  <text x="90" y="144" fill="#f87171" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.0">Conv. 30B GQA-8 FP16: 1.62 GiB</text>
+  <text x="90" y="163" fill="#34d399" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.0" font-weight="600">Glimmer FP16: 0.18 GiB | NVFP4: 0.10 GiB (15.5×)</text>
+  <line x1="42" y1="180" x2="424" y2="180" stroke="#1e293b" stroke-width="1"/>
+  <text x="42" y="220" fill="#e6edf7" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.2" font-weight="700">32k</text>
+  <text x="90" y="216" fill="#f87171" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.0">Conv. 30B GQA-8 FP16: 6.50 GiB</text>
+  <text x="90" y="235" fill="#34d399" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.0" font-weight="600">Glimmer FP16: 0.48 GiB | NVFP4: 0.19 GiB (34.1×)</text>
+  <line x1="42" y1="252" x2="424" y2="252" stroke="#1e293b" stroke-width="1"/>
+  <text x="42" y="292" fill="#e6edf7" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.2" font-weight="700">128k</text>
+  <text x="90" y="288" fill="#f87171" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.0">Conv. 30B GQA-8 FP16: 26.00 GiB</text>
+  <text x="90" y="307" fill="#34d399" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.0" font-weight="600">Glimmer FP16: 1.70 GiB | NVFP4: 0.53 GiB (48.8×)</text>
+  <line x1="42" y1="324" x2="424" y2="324" stroke="#1e293b" stroke-width="1"/>
+  <text x="42" y="364" fill="#e6edf7" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.2" font-weight="700">1M</text>
+  <text x="90" y="360" fill="#f87171" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.0">Conv. 30B GQA-8 FP16: 208.00 GiB</text>
+  <text x="90" y="379" fill="#34d399" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.0" font-weight="600">Glimmer FP16: 13.08 GiB | NVFP4: 3.73 GiB (55.7×)</text>
+  <line x1="42" y1="396" x2="424" y2="396" stroke="#1e293b" stroke-width="1"/>
+  <rect x="460" y="72" width="436" height="360" rx="12" fill="#131c2e" stroke="#22304a" stroke-width="1.3"/>
+  <text x="478" y="100" fill="#34d399" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13.2" font-weight="700">2-Needle Hits &amp; Effective Prefill @ ~32k</text>
+  <text x="710" y="128" text-anchor="middle" fill="#94a3b8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2">2k</text>
+  <text x="755" y="128" text-anchor="middle" fill="#94a3b8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2">8k</text>
+  <text x="800" y="128" text-anchor="middle" fill="#94a3b8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2">16k</text>
+  <text x="845" y="128" text-anchor="middle" fill="#94a3b8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2">32k</text>
+  <text x="476" y="165" fill="#e6edf7" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.2" font-weight="600">Glimmer INT4 (34/53 GPU)</text>
+  <text x="476" y="181" fill="#94a3b8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.3">28,278 tok: 861 tok/s (32.83s)</text>
+  <rect x="693" y="152" width="34" height="22" rx="5" fill="rgba(52,211,153,0.18)" stroke="#34d399" stroke-width="1.2"/>
+  <text x="710" y="167" text-anchor="middle" fill="#34d399" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2" font-weight="700">2/2</text>
+  <rect x="738" y="152" width="34" height="22" rx="5" fill="rgba(52,211,153,0.18)" stroke="#34d399" stroke-width="1.2"/>
+  <text x="755" y="167" text-anchor="middle" fill="#34d399" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2" font-weight="700">2/2</text>
+  <rect x="783" y="152" width="34" height="22" rx="5" fill="rgba(52,211,153,0.18)" stroke="#34d399" stroke-width="1.2"/>
+  <text x="800" y="167" text-anchor="middle" fill="#34d399" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2" font-weight="700">2/2</text>
+  <rect x="828" y="152" width="34" height="22" rx="5" fill="rgba(52,211,153,0.18)" stroke="#34d399" stroke-width="1.2"/>
+  <text x="845" y="167" text-anchor="middle" fill="#34d399" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2" font-weight="700">2/2</text>
+  <text x="476" y="219" fill="#e6edf7" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.2" font-weight="600">Glimmer INT4+DFlash (24/53 GPU)</text>
+  <text x="476" y="235" fill="#94a3b8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.3">28,278 tok: 700 tok/s (40.40s)</text>
+  <rect x="693" y="206" width="34" height="22" rx="5" fill="rgba(52,211,153,0.18)" stroke="#34d399" stroke-width="1.2"/>
+  <text x="710" y="221" text-anchor="middle" fill="#34d399" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2" font-weight="700">2/2</text>
+  <rect x="738" y="206" width="34" height="22" rx="5" fill="rgba(52,211,153,0.18)" stroke="#34d399" stroke-width="1.2"/>
+  <text x="755" y="221" text-anchor="middle" fill="#34d399" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2" font-weight="700">2/2</text>
+  <rect x="783" y="206" width="34" height="22" rx="5" fill="rgba(52,211,153,0.18)" stroke="#34d399" stroke-width="1.2"/>
+  <text x="800" y="221" text-anchor="middle" fill="#34d399" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2" font-weight="700">2/2</text>
+  <rect x="828" y="206" width="34" height="22" rx="5" fill="rgba(52,211,153,0.18)" stroke="#34d399" stroke-width="1.2"/>
+  <text x="845" y="221" text-anchor="middle" fill="#34d399" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2" font-weight="700">2/2</text>
+  <text x="476" y="273" fill="#e6edf7" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.2" font-weight="600">Glimmer IQ2 (53/53 GPU)</text>
+  <text x="476" y="289" fill="#94a3b8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.3">28,278 tok: 1,551 tok/s (18.23s)</text>
+  <rect x="693" y="260" width="34" height="22" rx="5" fill="rgba(52,211,153,0.18)" stroke="#34d399" stroke-width="1.2"/>
+  <text x="710" y="275" text-anchor="middle" fill="#34d399" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2" font-weight="700">2/2</text>
+  <rect x="738" y="260" width="34" height="22" rx="5" fill="rgba(52,211,153,0.18)" stroke="#34d399" stroke-width="1.2"/>
+  <text x="755" y="275" text-anchor="middle" fill="#34d399" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2" font-weight="700">2/2</text>
+  <rect x="783" y="260" width="34" height="22" rx="5" fill="rgba(52,211,153,0.18)" stroke="#34d399" stroke-width="1.2"/>
+  <text x="800" y="275" text-anchor="middle" fill="#34d399" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2" font-weight="700">2/2</text>
+  <rect x="828" y="260" width="34" height="22" rx="5" fill="rgba(52,211,153,0.18)" stroke="#34d399" stroke-width="1.2"/>
+  <text x="845" y="275" text-anchor="middle" fill="#34d399" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2" font-weight="700">2/2</text>
+  <text x="476" y="327" fill="#e6edf7" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.2" font-weight="600">Qwen4 MoE (llama.cpp)</text>
+  <text x="476" y="343" fill="#94a3b8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.3">34,692 tok: 969 tok/s (35.79s)</text>
+  <rect x="693" y="314" width="34" height="22" rx="5" fill="rgba(52,211,153,0.18)" stroke="#34d399" stroke-width="1.2"/>
+  <text x="710" y="329" text-anchor="middle" fill="#34d399" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2" font-weight="700">2/2</text>
+  <rect x="738" y="314" width="34" height="22" rx="5" fill="rgba(52,211,153,0.18)" stroke="#34d399" stroke-width="1.2"/>
+  <text x="755" y="329" text-anchor="middle" fill="#34d399" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2" font-weight="700">2/2</text>
+  <rect x="783" y="314" width="34" height="22" rx="5" fill="rgba(52,211,153,0.18)" stroke="#34d399" stroke-width="1.2"/>
+  <text x="800" y="329" text-anchor="middle" fill="#34d399" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2" font-weight="700">2/2</text>
+  <rect x="828" y="314" width="34" height="22" rx="5" fill="rgba(52,211,153,0.18)" stroke="#34d399" stroke-width="1.2"/>
+  <text x="845" y="329" text-anchor="middle" fill="#34d399" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2" font-weight="700">2/2</text>
+  <text x="476" y="381" fill="#e6edf7" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.2" font-weight="600">Qwen4 MoE (Basalt NVFP4)</text>
+  <text x="476" y="397" fill="#94a3b8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.3">34,692 tok: 13,082 tok/s (2.65s)</text>
+  <rect x="693" y="368" width="34" height="22" rx="5" fill="rgba(52,211,153,0.18)" stroke="#34d399" stroke-width="1.2"/>
+  <text x="710" y="383" text-anchor="middle" fill="#34d399" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2" font-weight="700">2/2</text>
+  <rect x="738" y="368" width="34" height="22" rx="5" fill="rgba(52,211,153,0.18)" stroke="#34d399" stroke-width="1.2"/>
+  <text x="755" y="383" text-anchor="middle" fill="#34d399" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2" font-weight="700">2/2</text>
+  <rect x="783" y="368" width="34" height="22" rx="5" fill="rgba(52,211,153,0.18)" stroke="#34d399" stroke-width="1.2"/>
+  <text x="800" y="383" text-anchor="middle" fill="#34d399" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2" font-weight="700">2/2</text>
+  <rect x="828" y="368" width="34" height="22" rx="5" fill="rgba(52,211,153,0.18)" stroke="#34d399" stroke-width="1.2"/>
+  <text x="845" y="383" text-anchor="middle" fill="#34d399" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2" font-weight="700">2/2</text>
+</svg>

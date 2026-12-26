@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 456" width="920" height="456" role="img" aria-label="C3, Perguntas sobre Documentos: 49 tok/s Termina Antes de 80 tok/s">
+  <defs>
+    <radialGradient id="g-cyan" cx="10%" cy="6%" r="55%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.13"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g-green" cx="90%" cy="92%" r="50%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="920" height="456" rx="14" fill="#0b1220"/>
+  <rect width="920" height="456" rx="14" fill="url(#g-cyan)"/>
+  <rect width="920" height="456" rx="14" fill="url(#g-green)"/>
+  <rect x="0.75" y="0.75" width="918.5" height="454.5" rx="13.5" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="26" y="36" fill="#e6edf7" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="18.0" font-weight="700" letter-spacing="-0.3">C3, Perguntas sobre Documentos: 49 tok/s Termina Antes de 80 tok/s</text>
+  <text x="26" y="56" fill="#94a3b8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.4">12 casos QA fundamentados em documentos (teto = 640 tok) · Glimmer IQ2 emite 44,9% menos tokens que Qwen4 GGUF</text>
+  <rect x="24" y="72" width="872" height="360" rx="12" fill="#131c2e" stroke="#22304a" stroke-width="1.3"/>
+  <text x="40" y="104" fill="#94a3b8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.4" font-weight="700">Alvo e Alocação Observada na C3</text>
+  <text x="390" y="104" fill="#94a3b8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.4" font-weight="700">Placar QA</text>
+  <text x="540" y="104" fill="#94a3b8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.4" font-weight="700">Total de Tokens Emitidos</text>
+  <text x="735" y="104" fill="#94a3b8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.4" font-weight="700">Tempo Total da Bateria</text>
+  <line x1="38" y1="116" x2="880" y2="116" stroke="#22304a" stroke-width="1.2"/>
+  <text x="40" y="154" fill="#e6edf7" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" font-weight="600">Glimmer 1.5 INT4 Split (34/53 GPU, sem draft)</text>
+  <text x="390" y="156" fill="#fbbf24" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.8" font-weight="700">11/12</text>
+  <text x="540" y="156" fill="#cbd5e1" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.2" font-weight="600">3.041 tok (1.333 rac.)</text>
+  <text x="735" y="156" fill="#f87171" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.0" font-weight="700">332,8 s</text>
+  <line x1="38" y1="180" x2="880" y2="180" stroke="#1e293b" stroke-width="1"/>
+  <text x="40" y="210" fill="#e6edf7" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" font-weight="600">Glimmer 1.5 INT4 + DFlash-2 (24/53 GPU)</text>
+  <text x="390" y="212" fill="#fbbf24" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.8" font-weight="700">11/12</text>
+  <text x="540" y="212" fill="#cbd5e1" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.2" font-weight="600">3.191 tok (1.437 rac.)</text>
+  <text x="735" y="212" fill="#fbbf24" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.0" font-weight="700">113,8 s</text>
+  <line x1="38" y1="236" x2="880" y2="236" stroke="#1e293b" stroke-width="1"/>
+  <text x="40" y="266" fill="#e6edf7" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" font-weight="600">Glimmer 1.5 UD-IQ2_XXS (53/53 GPU, 3,08 BPW)</text>
+  <text x="390" y="268" fill="#34d399" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.8" font-weight="700">12/12</text>
+  <text x="540" y="268" fill="#cbd5e1" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.2" font-weight="600">3.063 tok (1.486 rac.)</text>
+  <text x="735" y="268" fill="#a78bfa" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.0" font-weight="700">68,0 s</text>
+  <text x="878" y="283" text-anchor="end" fill="#a78bfa" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.3" font-weight="700">14,0% menos tempo que Qwen4 GGUF</text>
+  <line x1="38" y1="292" x2="880" y2="292" stroke="#1e293b" stroke-width="1"/>
+  <text x="40" y="322" fill="#e6edf7" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" font-weight="600">Qwen4-35B-A3B MoE (Q4_K_M, -ncmoe 24, llama.cpp)</text>
+  <text x="390" y="324" fill="#34d399" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.8" font-weight="700">12/12</text>
+  <text x="540" y="324" fill="#cbd5e1" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.2" font-weight="600">5.564 tok (882 rac.)</text>
+  <text x="735" y="324" fill="#38bdf8" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.0" font-weight="700">79,1 s</text>
+  <line x1="38" y1="348" x2="880" y2="348" stroke="#1e293b" stroke-width="1"/>
+  <text x="40" y="378" fill="#e6edf7" font-family="Inter, 'Liberation Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" font-weight="600">Qwen4-35B-A3B MoE (NVFP4 + DFlash-2, Basalt v0.10)</text>
+  <text x="390" y="380" fill="#34d399" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.8" font-weight="700">12/12</text>
+  <text x="540" y="380" fill="#cbd5e1" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.2" font-weight="600">5.605 tok (973 rac.)</text>
+  <text x="735" y="380" fill="#34d399" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.0" font-weight="700">20,7 s</text>
+  <line x1="38" y1="404" x2="880" y2="404" stroke="#1e293b" stroke-width="1"/>
+</svg>
