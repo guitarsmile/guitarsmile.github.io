@@ -360,6 +360,7 @@ def render_shell(cfg: dict, lang: str, title: str, description: str, body: str,
     name, title, description = map(html.escape, (cfg["author_name"], title, description))
     linkedin = html.escape(cfg["linkedin_url"])
     github = html.escape(cfg["github_url"])
+    email = html.escape(cfg[lang]["email"])
     switch_label = "Switch to Portuguese" if en else "Mudar para inglês"
     switch = (f'<a class="language" href="{alternate or other_root}" hreflang="{other}" '
               f'aria-label="{switch_label}">{"PT" if en else "EN"}</a>')
@@ -423,9 +424,12 @@ def render_shell(cfg: dict, lang: str, title: str, description: str, body: str,
       {brand}
       <span>© {datetime.now().year} {name} · {html.escape(cfg[lang]['location'])}</span>
       <div class="links">
-        <a href="{linkedin}">LinkedIn</a>
-        <a href="{github}">GitHub</a>
-        <a href="{root}feed.xml">RSS</a>
+        <a href="mailto:{email}">{email}</a>
+        <span class="foot-nav">
+          <a href="{linkedin}">LinkedIn</a>
+          <a href="{github}">GitHub</a>
+          <a href="{root}feed.xml">RSS</a>
+        </span>
       </div>
     </div>
   </footer>
@@ -532,6 +536,7 @@ def render_home(cfg: dict, lang: str, posts: list[Post]) -> str:
           <div class="links">
             <a class="primary" href="{html.escape(cfg['linkedin_url'])}">{"Connect on LinkedIn" if en else "Conversar pelo LinkedIn"} {arrow(True)}</a>
             <a href="{html.escape(cfg['github_url'])}">GitHub {arrow(True)}</a>
+            <a href="mailto:{html.escape(loc['email'])}">{html.escape(loc['email'])}</a>
           </div>
         </div>
       </div>
@@ -688,7 +693,10 @@ def render_post(cfg: dict, post: Post, alt_post_url: str) -> str:
       </header>
       {post.body_html}
       <div class="links after-post">{back}
-        <a href="{html.escape(cfg['linkedin_url'])}">{"Connect on LinkedIn" if en else "Conversar pelo LinkedIn"} {arrow(True)}</a>
+        <div class="links">
+          <a href="mailto:{html.escape(cfg[post.lang]['email'])}">{html.escape(cfg[post.lang]['email'])}</a>
+          <a href="{html.escape(cfg['linkedin_url'])}">{"Connect on LinkedIn" if en else "Conversar pelo LinkedIn"} {arrow(True)}</a>
+        </div>
       </div>
     </article>
     {dialog}

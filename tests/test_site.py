@@ -279,16 +279,29 @@ class Portfolio(unittest.TestCase):
                 self.assertLess(experience.index("Azure Analysis Services"), experience.index("Databricks"))
 
     def test_study_and_contact(self):
-        for path in ["/", "/en/"]:
+        for lang, path in (("pt", "/"), ("en", "/en/")):
             page = self.pages[path]
             hrefs = [a["href"] for a in page.find("a")]
             for field in ("linkedin_url", "github_url", "study_code"):
                 self.assertIn(self.config[field], hrefs)
+            email = self.config[lang]["email"]
+            self.assertEqual(len(page.find("a", href=f"mailto:{email}")), 2)
             self.assertEqual(len(page.find("i", **{"class": "filled"})), 64+9)
             self.assertEqual(len(page.find("i", **{"class": "empty"})), 64-9)
             page.one("p", **{"class": "takeaway"})
             for section in ("expertise", "experience", "projects", "writing", "education"):
                 page.one("section", id=section)
+        for path, page in self.pages.items():
+            lang = "en" if path.startswith("/en/") else "pt"
+            other = "pt" if lang == "en" else "en"
+            email = self.config[lang]["email"]
+            other_email = self.config[other]["email"]
+            expected = 1 if path in ("/artigos/", "/en/articles/") else 2
+            with self.subTest(path=path):
+                self.assertEqual(len(page.find("a", href=f"mailto:{email}")), expected)
+                self.assertIn(f">{email}</a>", page.text)
+                self.assertNotIn(other_email, page.text)
+                self.assertNotIn("daniel@danielafonso.dev", page.text)
 
 
 if __name__ == "__main__":

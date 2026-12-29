@@ -14,6 +14,7 @@
     "engineering": {"pt": "Engenharia", "en": "Engineering"}
   },
   "pt": {
+    "email": "contato@danielafonso.dev",
     "articles_intro": "Escrevo sobre o que construo, como testo e o que me faz mudar de ideia.",
     "articles_description": "Artigos de Daniel Taborda Afonso sobre engenharia de dados, IA aplicada e infraestrutura. Experimentos, resultados e decisões de arquitetura.",
     "location": "Brasil · Trabalho remoto",
@@ -91,6 +92,7 @@
     ]
   },
   "en": {
+    "email": "hello@danielafonso.dev",
     "articles_intro": "I write about what I build, how I test it and what makes me change my mind.",
     "articles_description": "Articles by Daniel Taborda Afonso on data engineering, applied AI and infrastructure. Experiments, results and architecture decisions.",
     "location": "Brazil · Remote",

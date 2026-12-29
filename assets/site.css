@@ -233,6 +233,7 @@ button { background: none; border: 0; padding: 0; }
 footer { border-top: 1px solid var(--line); background: var(--panel); }
 .foot { padding-block: 1.9rem; gap: .5rem 1.65rem; color: var(--sub); font-size: .88rem; flex-wrap: wrap; }
 .foot .links { margin-left: auto; }
+.foot-nav { display: inline-flex; align-items: center; gap: .45rem 1.85rem; flex-wrap: wrap; }
 .foot .links a { font-size: .9rem; }
 .foot .brand span { width: 2.85rem; }
 /* Leitura e navegação dos artigos */
@@ -307,6 +308,7 @@ dialog button { min-height: 44px; color: var(--accent); font-weight: 610; }
   .portrait-frame::before { width: 218%; }
   .feature { grid-template-columns: 53% 40%; }
   .foot { gap: .5rem 1.2rem; }
+  .foot .links { margin-left: 0; width: 100%; }
 }
 @media (max-width: 50rem) {
   :root { --gutter: 5.3vw; }
